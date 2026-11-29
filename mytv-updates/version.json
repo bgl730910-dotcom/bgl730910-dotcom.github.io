@@ -1,8 +1,8 @@
 {
-  "versionCode": 26,
-  "versionName": "1.8.7",
-  "apkUrl": "https://raw.githubusercontent.com/bgl730910-dotcom/bgl730910-dotcom.github.io/main/mytv-updates/MyTV_v1.8.7_APK.apk",
-  "notes": "v1.8.7 - 고화질 실시간 TV를 새로 넣었습니다. 왼쪽 메뉴 [실시간 TV]를 누르면 YTN·TV조선·EBS·지역MBC·홈쇼핑 등 실측으로 살아 있는 43채널이 나오고, 리모컨 ▲▼로 골라 OK로 전체화면 시청합니다. ◀▶로 채널을 넘기고 BACK이면 홈으로 돌아옵니다. 목록 맨 위에는 KBS1·KBS2·MBC·SBS·JTBC·EBS·연합뉴스TV 공식 온에어도 들어 있습니다. 기존 [실시간](온에어TV)과 다른 기능은 그대로입니다.",
-  "sha256": "991fe2f82d0ae98490d204f303796393bd667d5c7015d7dd84315ae4444c18fd",
+  "versionCode": 27,
+  "versionName": "1.8.8",
+  "apkUrl": "https://raw.githubusercontent.com/bgl730910-dotcom/bgl730910-dotcom.github.io/main/mytv-updates/MyTV_v1.8.8_APK.apk",
+  "notes": "v1.8.8 - [실시간 TV]를 해외 채널로 바꿨습니다. 국내 59채널 대신 다큐·영화/드라마·음악·미국/국제·중국·영국·일본·대만·북한 68채널이 9개 그룹으로 나옵니다. 리모컨 ▲▼로 골라 OK로 시청, ◀▶ 채널 넘김, BACK이면 홈으로 돌아옵니다. 니혼TV·후지TV·TV도쿄도 재생되고, 조선중앙TV는 오후 3시~밤 10시 반경 본방·그 밖엔 조정화면입니다. 이어보기는 같은 작품이 카드 2장으로 갈라지던 것과 포스터가 간혹 비던 것을 고쳤습니다. 기존 사이트·광고 제거·리모컨은 그대로입니다.",
+  "sha256": "a558c4eb0bfec26fef7ec239442e3e8392a60f5cb41e50af8beff6b45847c9a4",
   "mirrorUrl": "https://bgl730910-dotcom.github.io/mytv-updates/version.json"
 }
