@@ -1,8 +1,8 @@
 {
-  "versionCode": 29,
-  "versionName": "1.8.10",
-  "apkUrl": "https://raw.githubusercontent.com/bgl730910-dotcom/bgl730910-dotcom.github.io/main/mytv-updates/MyTV_v1.8.10_APK.apk",
-  "notes": "v1.8.10 - 보는 화면에 늘 떠 있던 글씨를 치웠습니다. 오른쪽 아래 리모컨 안내는 없애고, 오른쪽 위 채널 이름·설명은 목록을 열면 계속 보이지만 시청을 시작하거나 ◀▶로 채널을 바꾸면 약 3초 뒤 저절로 사라집니다(재생 오류일 때만 다시 보입니다). [실시간 TV]에는 해외 채널 74개를 더 넣어 68채널에서 142채널(14그룹)이 됐습니다. 연변TV(조선족·한국어) 4채널을 '중국(조선족·한국어)' 그룹으로 새로 넣고, 중국 16·다큐 5·영화/드라마 8·프랑스 12·브라질 12·베트남 12·패션 5채널을 더했습니다. 기존 사이트·이어보기·광고 제거·리모컨은 그대로입니다.",
-  "sha256": "ba3719a2f19263571568f15560eca7719c611c39edaccc4158395adfce23b6b1",
+  "versionCode": 30,
+  "versionName": "1.8.11",
+  "apkUrl": "https://raw.githubusercontent.com/bgl730910-dotcom/bgl730910-dotcom.github.io/main/mytv-updates/MyTV_v1.8.11_APK.apk",
+  "notes": "v1.8.11 - [실시간 TV] 채널 목록에서 즐겨찾기(★)를 쓸 수 있습니다. 목록을 펼친 상태에서 ▶ 를 누르면 지금 고른 채널이 찜되고(이름 앞 노란 ★), 한 번 더 누르면 빠집니다. ◀ 를 누르면 [전체 142채널] ↔ [★ 즐겨찾기] 로 목록이 바뀌고, 목록 위에 지금 모드와 채널 수가 표시됩니다. 찜한 채널은 앱을 꺼도 그대로 남습니다. ★ 즐겨찾기 목록에서 채널을 틀면 시청 중 ◀ ▶ 가 찜한 채널끼리만 돌아가고, 다시 전체로 보려면 목록을 열고 ◀ 를 한 번 누르면 됩니다. 시청 중 ◀ ▶·▲▼·OK·BACK 은 예전 그대로이고, 채널 142개·사이트·이어보기·광고 제거·화면 글씨 3초 규칙은 바뀌지 않았습니다.",
+  "sha256": "31963463c6603257be92ea4e32b70ce1c65b9a0b553452427ef6f556efab0ffd",
   "mirrorUrl": "https://bgl730910-dotcom.github.io/mytv-updates/version.json"
 }
