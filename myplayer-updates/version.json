@@ -1,8 +1,8 @@
 {
-  "versionCode": 3,
-  "versionName": "1.0.2",
-  "apkUrl": "https://bgl730910-dotcom.github.io/myplayer-updates/MyPlayer_v1.0.2_TV_APK.apk",
-  "sha256": "3af5c699e573562f24e69f065831ecc2bc76d38a565bdc12cffafcf29c9afcb2",
-  "notes": "v1.0.2 - 목록에서 영상마다 미리보기 그림(썸네일)이 보입니다. 영상 이름만으로 찾기 어려울 때 그림으로 바로 알아볼 수 있습니다. 한 번 만든 그림은 기기에 저장되어 다음부터 바로 뜨고, 목록 넘김도 끊기지 않습니다. [업데이트 확인]이 안 되던 문제도 고쳤습니다(구형 기기 인증서 보강, 실패하면 이유를 화면에 표시).",
+  "versionCode": 4,
+  "versionName": "1.0.3",
+  "apkUrl": "https://bgl730910-dotcom.github.io/myplayer-updates/MyPlayer_v1.0.3_TV_APK.apk",
+  "sha256": "d339544dc55a13bcdc1b70c8d2bfe7b41ee09fd91bf4e5bea0c3dbbb75f20eda",
+  "notes": "v1.0.3 - 재생 화면 아래 조작 칸이 확 줄었습니다(4줄 17개 버튼 → 재생바 + 버튼 1줄 6개). [화면 크기] 버튼을 누를 때마다 화면이 바로 바뀝니다(자동 맞춤 → 가득 채우기 → 16:9 → 4:3 → 21:9). 나머지 기능(소리·배속·자막 크기/위치/싱크/인코딩·디코더·처음부터 재생·화면 잠금·외부 앱)은 [더보기] 하나에 모았습니다. 없어진 기능은 없습니다.",
   "mirrorUrl": "https://raw.githubusercontent.com/bgl730910-dotcom/bgl730910-dotcom.github.io/main/myplayer-updates/version.json"
 }
