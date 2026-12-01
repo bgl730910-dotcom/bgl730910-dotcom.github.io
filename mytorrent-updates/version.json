@@ -6,6 +6,6 @@
     "https://github.com/bgl730910-dotcom/bgl730910-dotcom.github.io/releases/download/mytorrent-v1.0.4/MyTorrent_v1.0.4_TV_APK.apk.part1",
     "https://github.com/bgl730910-dotcom/bgl730910-dotcom.github.io/releases/download/mytorrent-v1.0.4/MyTorrent_v1.0.4_TV_APK.apk.part2"
   ],
-  "sha256": "d5bc3d42cc80f42ff86840b02c29d906ebb5600798655530bc874a44d4b395b9",
+  "sha256": "a3ec465f5eb7f96e1d3046d14b9b3420e958ccdfcdf87fef2c158e5aeeae9bca",
   "notes": "v1.0.4 - 내장 브라우저를 Firefox 엔진(GeckoView 133)으로 바꿨습니다. 구형 WebView로는 로봇 체크(Cloudflare 등)가 붙은 토렌트 사이트가 열리지 않았습니다. 브라우저를 누르자마자 앱이 멈추던 오류(DpadCursorView 생성자)와 오류 화면에서 리모컨이 먹통이던 문제도 고쳤습니다. 화면은 zetaTorrent처럼 왼쪽 메뉴 + 오른쪽 화면으로 바꿨고, 앱을 켜면 브라우저가 먼저 뜹니다. 다운로드는 [모두][다운로드중][시드중][대기/중지] 탭으로 나뉘고, 각 항목 ⋮ 메뉴(열기·저장된 폴더·속도 제한·강제 시작·중지·제거), ✏ 편집(전체선택·시작·중지·삭제), ⚙ 빠른 설정(최대 활성 수·속도 제한 막대)을 넣었습니다. 설정의 속도 제한은 숫자 입력 대신 막대로 바꿨고 자막 인코딩·소프트웨어 디코딩·중복 업데이트 버튼은 뺐습니다. 삭제하면 .torrent 기록과 받은 영상·폴더를 함께 지워 찌꺼기가 남지 않습니다. ※ 설치 파일이 103MB라 두 조각(part1·part2)으로 나누어 올렸습니다. 앱 안 [업데이트 확인]은 두 조각을 받아 이어 붙인 뒤 지문(sha256)을 확인하고 설치합니다. v1.0.3에서 올라오는 경우에는 앱 안 자동 업데이트가 되지 않으니, 피클이 보내 준 APK를 직접 설치해 주세요."
 }
