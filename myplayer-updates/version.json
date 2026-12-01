@@ -2,7 +2,7 @@
   "versionCode": 3,
   "versionName": "1.0.2",
   "apkUrl": "https://bgl730910-dotcom.github.io/myplayer-updates/MyPlayer_v1.0.2_TV_APK.apk",
-  "sha256": "16572dff1c5487df96c7fdb54d058b62f5c1a48e7dbb7fe85d089c1683fb7e3d",
+  "sha256": "3af5c699e573562f24e69f065831ecc2bc76d38a565bdc12cffafcf29c9afcb2",
   "notes": "v1.0.2 - 목록에서 영상마다 미리보기 그림(썸네일)이 보입니다. 영상 이름만으로 찾기 어려울 때 그림으로 바로 알아볼 수 있습니다. 한 번 만든 그림은 기기에 저장되어 다음부터 바로 뜨고, 목록 넘김도 끊기지 않습니다. [업데이트 확인]이 안 되던 문제도 고쳤습니다(구형 기기 인증서 보강, 실패하면 이유를 화면에 표시).",
   "mirrorUrl": "https://raw.githubusercontent.com/bgl730910-dotcom/bgl730910-dotcom.github.io/main/myplayer-updates/version.json"
 }
