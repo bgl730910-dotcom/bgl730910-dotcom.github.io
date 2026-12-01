@@ -1,7 +1,7 @@
 {
-  "versionCode": 2,
-  "versionName": "1.0.1",
-  "apkUrl": "https://bgl730910-dotcom.github.io/mytorrent-updates/MyTorrent_v1.0.1_TV_APK.apk",
-  "sha256": "f53cfec1ea095e4766173a573baa440200a5f2d0db95bc7b8db2ec891aab78e5",
-  "notes": "v1.0.1 - Qbox(안드로이드 7 TV 박스)에서 켜자마자 'My Torrent이(가) 계속 중단됨'으로 멈추던 문제를 고쳤습니다. 원인이던 androidx(androidx.core·androidx.startup·ProfileInstaller)를 완전히 걷어내고 순수 안드로이드 기능만으로 다시 만들었습니다. 스마트폰용 화면을 빼고 TV 박스 전용으로 단순하게 바꿨습니다(모든 화면 가로 고정, 리모컨 중심, 파일 우선순위는 MENU 키). 이제 앱이 멈추면 '계속 중단됨' 대신 원인(예외 이름·메시지·스택트레이스)을 화면에 보여 줍니다. 앱 안에서 새 버전 확인·설치([업데이트 확인])도 됩니다."
+  "versionCode": 3,
+  "versionName": "1.0.2",
+  "apkUrl": "https://bgl730910-dotcom.github.io/mytorrent-updates/MyTorrent_v1.0.2_TV_APK.apk",
+  "sha256": "6c703e9686434a266a3554c5a6dfa5749b3517d00e34ead70f1dc5257d595ec9",
+  "notes": "v1.0.2 - Qbox(안드로이드 7)에서 앱은 켜지는데 '토렌트 엔진을 준비하지 못했습니다 (LinkageError…)'가 뜨던 문제를 고쳤습니다. 원인은 토렌트 엔진(libtorrent4j) 2.1.0-39의 안드로이드 라이브러리가 안드로이드 9(API 28) 이상용으로 빌드되어, 안드로이드 7에 없는 함수(aligned_alloc)를 찾다가 실패한 것이었습니다. 안드로이드 7까지 지원하는 2.1.0-38로 바꿔 엔진이 실제로 시작되게 했습니다. [업데이트 확인]이 되지 않던 문제도 함께 고쳤습니다(안드로이드 7 기본 저장소에 없는 Let's Encrypt ISRG 루트 인증서를 앱에 넣어 HTTPS 연결이 되게 함). 이제 엔진이나 업데이트가 실패하면 예외 이름·메시지·원인 사슬·기기 ABI·lib 폴더 파일 목록을 화면에 그대로 보여 줍니다."
 }
