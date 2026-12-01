@@ -1,8 +1,8 @@
 {
-  "versionCode": 4,
-  "versionName": "1.0.3",
-  "apkUrl": "https://bgl730910-dotcom.github.io/myplayer-updates/MyPlayer_v1.0.3_TV_APK.apk",
-  "sha256": "d339544dc55a13bcdc1b70c8d2bfe7b41ee09fd91bf4e5bea0c3dbbb75f20eda",
-  "notes": "v1.0.3 - 재생 화면 아래 조작 칸이 확 줄었습니다(4줄 17개 버튼 → 재생바 + 버튼 1줄 6개). [화면 크기] 버튼을 누를 때마다 화면이 바로 바뀝니다(자동 맞춤 → 가득 채우기 → 16:9 → 4:3 → 21:9). 나머지 기능(소리·배속·자막 크기/위치/싱크/인코딩·디코더·처음부터 재생·화면 잠금·외부 앱)은 [더보기] 하나에 모았습니다. 없어진 기능은 없습니다.",
+  "versionCode": 5,
+  "versionName": "1.0.4",
+  "apkUrl": "https://bgl730910-dotcom.github.io/myplayer-updates/MyPlayer_v1.0.4_TV_APK.apk",
+  "sha256": "42c2d42aa9a8654e57619ef790c0e2562b598d6d035df6ecf8310746a9461a6f",
+  "notes": "v1.0.4 - (1) 목록이 바둑판(4칸씩) 썸네일 목록으로 바뀌어 한 화면에 여러 개가 보입니다. (2) 앞뒤로 넘길 때 영상 화면이 작아지던 문제를 고쳤습니다. 이제 [화면 크기]에서 [자동 맞춤]을 누르면 다시 화면 끝까지 찹니다. (3) 재생 중 리모컨 ◀▶ 만 눌러도 조작 칸을 열지 않고 10초씩 계속 앞뒤로 넘어갑니다(꾹 누르면 60초씩, 넘긴 시간이 화면에 잠깐 보입니다). (4) 조작 칸 버튼이 8개가 되어 일시정지 양옆에서 바로 10초씩 넘길 수 있습니다.",
   "mirrorUrl": "https://raw.githubusercontent.com/bgl730910-dotcom/bgl730910-dotcom.github.io/main/myplayer-updates/version.json"
 }
