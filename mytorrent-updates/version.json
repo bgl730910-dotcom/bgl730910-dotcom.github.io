@@ -1,0 +1,7 @@
+{
+  "versionCode": 2,
+  "versionName": "1.0.1",
+  "apkUrl": "https://bgl730910-dotcom.github.io/mytorrent-updates/MyTorrent_v1.0.1_TV_APK.apk",
+  "sha256": "f53cfec1ea095e4766173a573baa440200a5f2d0db95bc7b8db2ec891aab78e5",
+  "notes": "v1.0.1 - Qbox(안드로이드 7 TV 박스)에서 켜자마자 'My Torrent이(가) 계속 중단됨'으로 멈추던 문제를 고쳤습니다. 원인이던 androidx(androidx.core·androidx.startup·ProfileInstaller)를 완전히 걷어내고 순수 안드로이드 기능만으로 다시 만들었습니다. 스마트폰용 화면을 빼고 TV 박스 전용으로 단순하게 바꿨습니다(모든 화면 가로 고정, 리모컨 중심, 파일 우선순위는 MENU 키). 이제 앱이 멈추면 '계속 중단됨' 대신 원인(예외 이름·메시지·스택트레이스)을 화면에 보여 줍니다. 앱 안에서 새 버전 확인·설치([업데이트 확인])도 됩니다."
+}
