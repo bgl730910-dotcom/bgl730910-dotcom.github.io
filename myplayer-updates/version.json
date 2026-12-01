@@ -1,8 +1,8 @@
 {
-  "versionCode": 2,
-  "versionName": "1.0.1",
-  "apkUrl": "https://bgl730910-dotcom.github.io/myplayer-updates/MyPlayer_v1.0.1_TV_APK.apk",
-  "sha256": "5f4a3c274280d1100a6fb364657743ea56d4f52ce193ea87e43923de90002b49",
-  "notes": "v1.0.1 - Qbox(안드로이드 7 TV 박스)에서 켜자마자 '계속 중단됨'으로 죽던 문제를 고쳤습니다. 원인이던 androidx(자동 초기화)를 모두 걷어내고, 안드로이드 기본 목록(ListView)으로 바꿨습니다. 화면은 항상 가로 고정이고 리모컨으로만 조작합니다(터치 제스처 제거). 앱 안에서 새 버전 확인·설치 기능과, 오류가 나면 원인을 화면에 보여 주는 오류 안내 화면을 넣었습니다.",
+  "versionCode": 3,
+  "versionName": "1.0.2",
+  "apkUrl": "https://bgl730910-dotcom.github.io/myplayer-updates/MyPlayer_v1.0.2_TV_APK.apk",
+  "sha256": "16572dff1c5487df96c7fdb54d058b62f5c1a48e7dbb7fe85d089c1683fb7e3d",
+  "notes": "v1.0.2 - 목록에서 영상마다 미리보기 그림(썸네일)이 보입니다. 영상 이름만으로 찾기 어려울 때 그림으로 바로 알아볼 수 있습니다. 한 번 만든 그림은 기기에 저장되어 다음부터 바로 뜨고, 목록 넘김도 끊기지 않습니다. [업데이트 확인]이 안 되던 문제도 고쳤습니다(구형 기기 인증서 보강, 실패하면 이유를 화면에 표시).",
   "mirrorUrl": "https://raw.githubusercontent.com/bgl730910-dotcom/bgl730910-dotcom.github.io/main/myplayer-updates/version.json"
 }
