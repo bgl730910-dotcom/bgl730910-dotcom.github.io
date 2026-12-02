@@ -1,8 +1,8 @@
 {
-  "versionCode": 32,
-  "versionName": "1.8.13",
-  "apkUrl": "https://raw.githubusercontent.com/bgl730910-dotcom/bgl730910-dotcom.github.io/main/mytv-updates/MyTV_v1.8.13_APK.apk",
-  "notes": "v1.8.13 - [실시간 TV] 목록 맨 끝에 LG 해외 채널 30개가 붙었습니다(172 → 202채널). 영화·드라마 10(아트하우스·서부극·고전·팝콘·로맨스·인디·AMC·SF·마버릭·미드 닙턱), 다큐·자연 10(BBC 어스·러브네이처·리얼 와일드·원더·타임라인 역사·위도 빅 다큐·아우텐틱 여행·트래블 XP·에어 앤 스페이스·크라임타임), 예능·음악 10(러닝맨·쇼챔피언·위클리 아이돌·아리랑 K팝·미스터 빈·앵거 매니지먼트·버즈·마스터셰프 UK·퀘스트 재즈·자이트 히트)입니다. 뉴스는 빼고, 국가 IP로 잠긴 Geo 채널과 죽은 주소는 걸러냈습니다. 30개 모두 실제로 주소를 열어 H.264+AAC·720p/1080p(1080p 15개)로 재생되는 것을 두 차례 확인했습니다. 러닝맨·위클리 아이돌은 한국어 방송입니다. 기존 172채널·★ 즐겨찾기·이어보기·고정 사이트·광고 제거·화면 글씨 3초 규칙은 하나도 바뀌지 않았습니다.",
-  "sha256": "e4a1c410f89ecbbe56c0f4e7a1d75ac0bc5165c5ab9c12f634601854a5b650c2",
+  "versionCode": 33,
+  "versionName": "1.8.14",
+  "apkUrl": "https://raw.githubusercontent.com/bgl730910-dotcom/bgl730910-dotcom.github.io/main/mytv-updates/MyTV_v1.8.14_APK.apk",
+  "notes": "v1.8.14 - TV비키처럼 화면 위에 메뉴가 가로로 늘어선 사이트에서, 오른쪽 끝까지 갔다가 ◀ 로 왼쪽 끝까지 돌아온 뒤 한 번 더 누르면 맨 위 상호(사이트 로고)로 올라갑니다. 전에는 왼쪽 끝(영화)에서 멈춰 아무 일도 일어나지 않았습니다. 상호에서 OK 는 사이트 첫 화면, ▼ 는 방금 보던 메뉴 칸으로 돌아옵니다. 가로 메뉴 줄에서만 동작하고(왼쪽 세로 목록·본문 포스터 줄·가로 캐러셀 이동은 그대로), 실시간 TV 202채널·★ 즐겨찾기·이어보기·광고 제거는 하나도 바뀌지 않았습니다.",
+  "sha256": "6fb8b7fd665e6a72b389446d8c5e718ac73be2136b99d6141720c30067a0e059",
   "mirrorUrl": "https://bgl730910-dotcom.github.io/mytv-updates/version.json"
 }
