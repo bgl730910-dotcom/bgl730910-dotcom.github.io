@@ -1,8 +1,8 @@
 {
-  "versionCode": 6,
-  "versionName": "1.0.5",
-  "apkUrl": "https://bgl730910-dotcom.github.io/myplayer-updates/MyPlayer_v1.0.5_TV_APK.apk",
-  "sha256": "99a9342f60ec1b2af51955ed2daa55a9d26cfee1c12b264de726d29f014719a9",
-  "notes": "v1.0.5 - (1) 목록 미리보기 화질을 올렸습니다(640×360). 작은 칸에 늘려 그려 흐리던 것을 고쳤습니다. (2) 기기 코덱이 읽지 못하던 MKV·AVI·TS·HEVC 영상도 앱에 들어 있는 VLC로 미리보기를 만듭니다. (3) 카드를 길게 누르기(또는 MENU 키) 메뉴에 [파일 삭제]를 넣었습니다. 확인 창에서 [삭제]를 누르면 기기에서 영상 파일을 지우고 목록·이어보기 기록도 함께 정리합니다. (4) [이어보기 지우기]를 [이어보기 기록 지우기]로 바꿨습니다.",
+  "versionCode": 7,
+  "versionName": "1.0.6",
+  "apkUrl": "https://bgl730910-dotcom.github.io/myplayer-updates/MyPlayer_v1.0.6_TV_APK.apk",
+  "sha256": "6972a080ebac6ad5ddc2d24e9aa104bdc43f84c08adfbce31302e359a593cf5b",
+  "notes": "v1.0.6 - 목록 미리보기 화질을 제대로 고쳤습니다. (1) 미리보기를 960×540 으로 만들고, 기기가 만들어 둔 96×96·160×120 짜리 저화질 미리보기는 쓰지 않습니다. (2) 앱에 들어 있는 VLC 로 만든 미리보기의 빨강·파랑이 뒤바뀌던 것과, 영상 비율이 찌그러지던 것을 고쳤습니다. (3) 예전 화질로 만들어 둔 미리보기 파일은 앱을 켜면 자동으로 지웁니다.",
   "mirrorUrl": "https://raw.githubusercontent.com/bgl730910-dotcom/bgl730910-dotcom.github.io/main/myplayer-updates/version.json"
 }
