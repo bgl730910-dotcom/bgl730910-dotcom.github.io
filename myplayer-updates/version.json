@@ -2,7 +2,7 @@
   "versionCode": 7,
   "versionName": "1.0.6",
   "apkUrl": "https://bgl730910-dotcom.github.io/myplayer-updates/MyPlayer_v1.0.6_TV_APK.apk",
-  "sha256": "6972a080ebac6ad5ddc2d24e9aa104bdc43f84c08adfbce31302e359a593cf5b",
+  "sha256": "7027593bc9de7f001c06b56af210cf6d364b70256f5a14df1457443ea4793795",
   "notes": "v1.0.6 - 목록 미리보기 화질을 제대로 고쳤습니다. (1) 미리보기를 960×540 으로 만들고, 기기가 만들어 둔 96×96·160×120 짜리 저화질 미리보기는 쓰지 않습니다. (2) 앱에 들어 있는 VLC 로 만든 미리보기의 빨강·파랑이 뒤바뀌던 것과, 영상 비율이 찌그러지던 것을 고쳤습니다. (3) 예전 화질로 만들어 둔 미리보기 파일은 앱을 켜면 자동으로 지웁니다.",
   "mirrorUrl": "https://raw.githubusercontent.com/bgl730910-dotcom/bgl730910-dotcom.github.io/main/myplayer-updates/version.json"
 }
