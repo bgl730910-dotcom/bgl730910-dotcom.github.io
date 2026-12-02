@@ -1,8 +1,8 @@
 {
-  "versionCode": 5,
-  "versionName": "1.0.4",
-  "apkUrl": "https://bgl730910-dotcom.github.io/myplayer-updates/MyPlayer_v1.0.4_TV_APK.apk",
-  "sha256": "42c2d42aa9a8654e57619ef790c0e2562b598d6d035df6ecf8310746a9461a6f",
-  "notes": "v1.0.4 - (1) 목록이 바둑판(4칸씩) 썸네일 목록으로 바뀌어 한 화면에 여러 개가 보입니다. (2) 앞뒤로 넘길 때 영상 화면이 작아지던 문제를 고쳤습니다. 이제 [화면 크기]에서 [자동 맞춤]을 누르면 다시 화면 끝까지 찹니다. (3) 재생 중 리모컨 ◀▶ 만 눌러도 조작 칸을 열지 않고 10초씩 계속 앞뒤로 넘어갑니다(꾹 누르면 60초씩, 넘긴 시간이 화면에 잠깐 보입니다). (4) 조작 칸 버튼이 8개가 되어 일시정지 양옆에서 바로 10초씩 넘길 수 있습니다.",
+  "versionCode": 6,
+  "versionName": "1.0.5",
+  "apkUrl": "https://bgl730910-dotcom.github.io/myplayer-updates/MyPlayer_v1.0.5_TV_APK.apk",
+  "sha256": "4ea5fe44fd3d893acafd0e1235ac6fe12428600d472850420b2623b99d9241e8",
+  "notes": "v1.0.5 - (1) 목록 미리보기 화질을 올렸습니다(640×360). 작은 칸에 늘려 그려 흐리던 것을 고쳤습니다. (2) 기기 코덱이 읽지 못하던 MKV·AVI·TS·HEVC 영상도 앱에 들어 있는 VLC로 미리보기를 만듭니다. (3) 카드를 길게 누르기(또는 MENU 키) 메뉴에 [파일 삭제]를 넣었습니다. 확인 창에서 [삭제]를 누르면 기기에서 영상 파일을 지우고 목록·이어보기 기록도 함께 정리합니다. (4) [이어보기 지우기]를 [이어보기 기록 지우기]로 바꿨습니다.",
   "mirrorUrl": "https://raw.githubusercontent.com/bgl730910-dotcom/bgl730910-dotcom.github.io/main/myplayer-updates/version.json"
 }
