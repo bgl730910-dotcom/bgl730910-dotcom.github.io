@@ -341,3 +341,13 @@ h2 {
   padding-bottom: 1.2em; border-bottom: 1px solid var(--line); margin-bottom: 1.4em;
 }
 .prose p.lead::first-letter { color: var(--bronze); }
+
+/* article photos */
+.prose figure.ph { margin: 1.9em 0; }
+.prose figure.ph img {
+  display: block; width: 100%; height: auto; border-radius: 12px;
+  border: 1px solid var(--line); background: var(--paper-2);
+}
+.prose figcaption {
+  margin-top: .6em; font-size: 14px; color: var(--ink-mute); text-align: center;
+}
