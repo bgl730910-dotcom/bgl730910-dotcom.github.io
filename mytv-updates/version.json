@@ -1,8 +1,8 @@
 {
-  "versionCode": 33,
-  "versionName": "1.8.14",
-  "apkUrl": "https://raw.githubusercontent.com/bgl730910-dotcom/bgl730910-dotcom.github.io/main/mytv-updates/MyTV_v1.8.14_APK.apk",
-  "notes": "v1.8.14 - TV비키처럼 화면 위에 메뉴가 가로로 늘어선 사이트에서, 오른쪽 끝까지 갔다가 ◀ 로 왼쪽 끝까지 돌아온 뒤 한 번 더 누르면 맨 위 상호(사이트 로고)로 올라갑니다. 전에는 왼쪽 끝(영화)에서 멈춰 아무 일도 일어나지 않았습니다. 상호에서 OK 는 사이트 첫 화면, ▼ 는 방금 보던 메뉴 칸으로 돌아옵니다. 가로 메뉴 줄에서만 동작하고(왼쪽 세로 목록·본문 포스터 줄·가로 캐러셀 이동은 그대로), 실시간 TV 202채널·★ 즐겨찾기·이어보기·광고 제거는 하나도 바뀌지 않았습니다.",
-  "sha256": "f156eb3148f87a90ae549b8ff26247dc2730c42e48bf97ca2d4b218c92d19800",
+  "versionCode": 34,
+  "versionName": "1.8.15",
+  "apkUrl": "https://raw.githubusercontent.com/bgl730910-dotcom/bgl730910-dotcom.github.io/main/mytv-updates/MyTV_v1.8.15_APK.apk",
+  "notes": "v1.8.15 - ① 왼쪽 메뉴에 [올 라이브 TV]가 생겼습니다. 누르면 기기에 올 라이브 TV(Allive TV)가 있으면 바로 열고, 없으면 GitHub 최신판 v4.8 설치 파일(약 7.8MB)을 받아 설치 화면을 띄웁니다. ② 영화·드라마를 OK로 일시정지해 두고 5~10분 지나 다시 OK를 눌러도 재생이 안 되던 문제를 고쳤습니다. 멈춘 위치를 기억해 두었다가, 다시 켰을 때 실제로 재생되지 않으면 같은 주소로 다시 물려 그 위치부터 이어서 재생합니다(정상일 때는 건드리지 않습니다). 실시간 TV 202채널·즐겨찾기·이어보기·광고 제거·내장 5개 사이트는 그대로입니다.",
+  "sha256": "27297f3736f872b22ddd7ed77e4861b0ce2bc67dfa932ce87b0becfb565c69ec",
   "mirrorUrl": "https://bgl730910-dotcom.github.io/mytv-updates/version.json"
 }
