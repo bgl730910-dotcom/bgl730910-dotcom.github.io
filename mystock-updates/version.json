@@ -2,7 +2,7 @@
   "versionCode": 1,
   "versionName": "1.0.0",
   "apkUrl": "https://bgl730910-dotcom.github.io/mystock-updates/MyStock_v1.0.0_APK.apk",
-  "sha256": "6ca565ff90def91490c301650f37df326ce18c01ea33d58825c647e878eba38e",
+  "sha256": "a17284281969de7e96df2ece846e526e9fd32e9e17d5cc400f1fc681c57570aa",
   "notes": "My Stock v1.0.0 첫 배포입니다.\n· 실시간 현황: 코스피·코스닥 실제 지수, 시장 국면(상승장/횡보장/하락장 방어) 자동 판별, 모의 계좌(총 자산·현금·평가손익·수익률), 보유 종목 실시간 손익, [지금 시세로 1회 점검], 장중 자동 감시\n· 종목·예측: 실제 네이버 일봉 5·20·60일선, RSI(14), 볼린저밴드, 지지·저항, 거래량 급증, 예측 신호(강력 매수/매수/관망/하락 경계/매도)와 근거. 종목명·6자리 코드로 추가/삭제\n· 과거 장 검증: 1개월·3개월·6개월·1년 실제 일봉 백테스트 — 수익률·승률·최대 낙폭(MDD)·매매 횟수·체결 내역\n· 매매 일지·설정: 손절·익절·트레일링·1회 투자 비중·RSI 범위·거래량 배수 조절, 초기 자금 1,000만 원 변경/초기화\n· 앱을 켜면 새 버전이 있을 때 자동으로 업데이트 안내가 뜹니다.",
   "mirrorUrl": "https://raw.githubusercontent.com/bgl730910-dotcom/bgl730910-dotcom.github.io/main/mystock-updates/version.json"
 }
