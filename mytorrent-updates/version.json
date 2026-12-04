@@ -1,12 +1,12 @@
 {
-  "versionCode": 7,
-  "versionName": "1.0.6",
-  "apkUrl": "https://github.com/bgl730910-dotcom/bgl730910-dotcom.github.io/releases/download/mytorrent-v1.0.6/MyTorrent_v1.0.6_TV_APK.apk.part1",
+  "versionCode": 8,
+  "versionName": "1.0.7",
+  "apkUrl": "https://github.com/bgl730910-dotcom/bgl730910-dotcom.github.io/releases/download/mytorrent-v1.0.7/MyTorrent_v1.0.7_TV_APK.apk.part1",
   "apkParts": [
-    "https://github.com/bgl730910-dotcom/bgl730910-dotcom.github.io/releases/download/mytorrent-v1.0.6/MyTorrent_v1.0.6_TV_APK.apk.part1",
-    "https://github.com/bgl730910-dotcom/bgl730910-dotcom.github.io/releases/download/mytorrent-v1.0.6/MyTorrent_v1.0.6_TV_APK.apk.part2"
+    "https://github.com/bgl730910-dotcom/bgl730910-dotcom.github.io/releases/download/mytorrent-v1.0.7/MyTorrent_v1.0.7_TV_APK.apk.part1",
+    "https://github.com/bgl730910-dotcom/bgl730910-dotcom.github.io/releases/download/mytorrent-v1.0.7/MyTorrent_v1.0.7_TV_APK.apk.part2"
   ],
-  "sha256": "f7e2263c06b1660244f16fae5797fa174fbd00696603728a1db77a4aaa01631a",
-  "size": 103599147,
-  "notes": "v1.0.6 - /download/123 처럼 .torrent 로 끝나지 않는 주소에서도 파일을 받아 바로 추가합니다(내용이 진짜 토렌트인지 확인). 마그넷에 공용 트래커를 보조로 붙이고 DHT 부트스트랩을 직접 지정해 '피어 0' 정체를 줄였습니다. 리모컨 커서 클릭을 실제 탭처럼(누른 뒤 60ms) 고쳐 목록 그림이 잘 눌립니다. 순차 다운로드 기본값을 꺼 Rarest-First 로 받고 연결 수·동시 받기 수를 늘려 속도를 올렸습니다. 왼쪽 메뉴 폭을 248dp→175dp 로 줄여 브라우저 화면이 넓어졌습니다. 단위·극한 테스트 128개 통과, 같은 소스 두 번 빌드 해시 동일. ※ 설치 파일이 103MB라 두 조각(part1·part2)으로 나누어 올렸습니다. [업데이트 확인]을 누르면 두 조각을 받아 이어 붙인 뒤 지문(sha256)을 확인하고 설치합니다."
+  "sha256": "af3755560f50d68dfd6484867b82ff7c2bed4c0227907ed6ee2e4ddd7528b833",
+  "size": 103614243,
+  "notes": "v1.0.7 - 외장하드(USB·SD)가 인식되지 않던 문제를 고쳤습니다. /storage 뿐 아니라 /mnt/media_rw·/mnt/usb·/mnt/usbdisk·/mnt 를 모두 살피고, 외장하드 루트에 직접 쓸 수 없는 박스에서는 앱 전용 폴더(Android/data/com.mytorrent.app/files/MyTorrent)에 받습니다. 목록에 경로와 남은/전체 용량이 함께 나옵니다. 자동 업데이트가 github.com → release-assets 로 넘어갈 때 안드로이드 7 에서 TLS 인증서 오류로 실패하던 문제를, 리다이렉트를 직접 따라가며(최대 5홉) 홉마다 인증서 보강을 다시 적용하도록 고쳤습니다. 토렌트 사이트에서 마그넷·영상 파일을 누를 때 '됐다 안 됐다' 하던 문제도 고쳤습니다. 빈 새 창(window.open)을 실제로 열어 두고 그 안에서 마그넷/받기 주소로 바뀌면 바로 받습니다. 리모컨 커서 클릭은 실제 손가락 입력과 같은 방식으로 보냅니다. 파일 관리자에 [외장] 버튼을 넣었습니다. 단위 테스트 156개 통과, 같은 소스 두 번 빌드 해시 동일. ※ 설치 파일이 103MB라 두 조각(part1·part2)으로 나누어 올렸습니다. [업데이트 확인]을 누르면 두 조각을 받아 이어 붙인 뒤 지문(sha256)을 확인하고 설치합니다."
 }
