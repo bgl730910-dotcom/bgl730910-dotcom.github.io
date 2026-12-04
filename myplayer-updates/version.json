@@ -1,8 +1,8 @@
 {
-  "versionCode": 8,
-  "versionName": "1.0.7",
-  "apkUrl": "https://bgl730910-dotcom.github.io/myplayer-updates/MyPlayer_v1.0.7_TV_APK.apk",
-  "sha256": "78d6ee3fa5b89cf851caaa42fb0a7aa9c6bf535c61109b61327538f490728a95",
-  "notes": "v1.0.7 - 빨리 돌리기(◀ / ▶) 때 화면 한가운데 뜨던 큰 글자 안내를 없앴습니다. 이제 리모컨 좌우로 넘기면 글자도 시간 바도 뜨지 않고 영상만 바로 넘어갑니다. 조작 패널의 [◀10초] [10초▶] 도 마찬가지입니다.",
+  "versionCode": 9,
+  "versionName": "1.0.8",
+  "apkUrl": "https://bgl730910-dotcom.github.io/myplayer-updates/MyPlayer_v1.0.8_TV_APK.apk",
+  "sha256": "c8d1c10ac0b6f00a41c72f574a038fd13d7619a387b5cfeba14760001795d09f",
+  "notes": "v1.0.8 - TV 박스에서 영상이 슬로비디오처럼 느려지고 화면이 퍼지며 색이 깨지던 문제를 고쳤습니다. (1) 늦은 프레임까지 다 그리며 느려지게 하던 설정을 없애 정상 속도로 재생합니다. (2) 화면을 OpenGL 로 그려 색깔과 화면 깨짐을 잡았습니다. 기기에 따라 안 되면 [더보기] → [출력 방식] 에서 [기본] 으로 바꾸실 수 있습니다. (3) 재생을 시작하면 영상만 전체화면으로 바로 나옵니다. OK 를 누르면 설정 화면이 아니라 맨 아래 얇은 진행 바(현재시간·진행 막대·[설정])만 뜹니다. 설정 화면은 리모컨 메뉴·위·아래 키나 진행 바의 [설정] 을 눌러야 열립니다. 리모컨 ◀▶ 로 10초·60초 넘길 때 아무 글자도 뜨지 않는 것은 그대로입니다.",
   "mirrorUrl": "https://raw.githubusercontent.com/bgl730910-dotcom/bgl730910-dotcom.github.io/main/myplayer-updates/version.json"
 }
