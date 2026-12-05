@@ -1,8 +1,8 @@
 {
-  "versionCode": 34,
-  "versionName": "1.8.15",
-  "apkUrl": "https://raw.githubusercontent.com/bgl730910-dotcom/bgl730910-dotcom.github.io/main/mytv-updates/MyTV_v1.8.15_APK.apk",
-  "notes": "v1.8.15 - ① 왼쪽 메뉴에 [올 라이브 TV]가 생겼습니다. 누르면 기기에 올 라이브 TV(Allive TV)가 있으면 바로 열고, 없으면 GitHub 최신판 v4.8 설치 파일(약 7.8MB)을 받아 설치 화면을 띄웁니다. ② 영화·드라마를 OK로 일시정지해 두고 5~10분 지나 다시 OK를 눌러도 재생이 안 되던 문제를 고쳤습니다. 멈춘 위치를 기억해 두었다가, 다시 켰을 때 실제로 재생되지 않으면 같은 주소로 다시 물려 그 위치부터 이어서 재생합니다(정상일 때는 건드리지 않습니다). 실시간 TV 202채널·즐겨찾기·이어보기·광고 제거·내장 5개 사이트는 그대로입니다.",
-  "sha256": "27297f3736f872b22ddd7ed77e4861b0ce2bc67dfa932ce87b0becfb565c69ec",
+  "versionCode": 35,
+  "versionName": "1.8.16",
+  "apkUrl": "https://raw.githubusercontent.com/bgl730910-dotcom/bgl730910-dotcom.github.io/main/mytv-updates/MyTV_v1.8.16_APK.apk",
+  "notes": "v1.8.16 - TV비키·티비몬에서 영화·드라마를 OK로 일시정지해 두고 1분 넘게 지난 뒤 다시 OK를 눌러도 재생이 안 되던 문제를 고쳤습니다. 이제는 메인으로 나갔다 다시 들어오지 않아도, 지금 보던 화면에서 영상만 새 스트림으로 다시 연결해 이어서 봅니다. 짧게 멈췄다 누를 때는 예전처럼 바로 재생/정지되고, 다시 눌러도 안 되면 10초 안에 한 번 더 누르면 새로 연결합니다. 시청 중 ▲(메뉴) 도우미 바에 [영상 새로고침] 버튼도 넣었습니다(페이지 [새로고침]과 따로, 영상 창만 다시 연결). 실시간 TV 202채널·즐겨찾기·이어보기·광고 제거·내장 5개 사이트는 그대로입니다.",
+  "sha256": "6eeb529143c5e833834eb1303c126c6e57499a793414889e9dcf1f02021a3613",
   "mirrorUrl": "https://bgl730910-dotcom.github.io/mytv-updates/version.json"
 }
