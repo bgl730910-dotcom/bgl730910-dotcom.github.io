@@ -1,8 +1,8 @@
 {
-  "versionCode": 36,
-  "versionName": "1.8.17",
-  "apkUrl": "https://raw.githubusercontent.com/bgl730910-dotcom/bgl730910-dotcom.github.io/main/mytv-updates/MyTV_v1.8.17_APK.apk",
-  "notes": "v1.8.17 - 티비몬·비키티비에서 영화·드라마를 누르면 뜨는 전면 광고(닫고 재생) 때문에 본 영상이 시작되지 않고 멈춰 있던 문제를 고쳤습니다. 이제 광고 덮개가 뜨면 앱이 사이트의 [닫고 재생] 단추를 대신 눌러, 광고가 끝나기를 기다리거나 다른 화로 갔다 오지 않아도 본 영상이 바로 재생됩니다. 사이트가 누르는 것을 막는 경우에는 단추 자리를 실제로 눌러 줍니다. 광고가 없는 화면은 예전과 똑같이 아무 것도 건드리지 않고, 영상·플레이어·주소는 손대지 않습니다. 실시간 TV 202채널·즐겨찾기·이어보기·검색·광고 제거·내장 5개 사이트·일시정지 복구는 그대로입니다.",
-  "sha256": "26deef9ef315251ac994d18dbbc32d96f06e3b21033fc39cd204f98e08314080",
+  "versionCode": 37,
+  "versionName": "1.8.18",
+  "apkUrl": "https://raw.githubusercontent.com/bgl730910-dotcom/bgl730910-dotcom.github.io/main/mytv-updates/MyTV_v1.8.18_APK.apk",
+  "notes": "v1.8.18 - 지난 v1.8.17 에서 TV(DVD 박스)에서 본 영상이 로딩만 돌던 문제를 고쳤습니다. 이제 앱이 사이트 플레이어를 원본 그대로 불러오고, 광고 화면의 [닫고 재생] 단추 자리만 실제로 눌러 줍니다. 본 영상이 이미 재생 중이면 아무 것도 누르지 않고, 광고가 없는 화면에서도 하단 컨트롤(전체화면·PIP·배속)이 눌리지 않는 자리로 잡았습니다. 캐러셀·왼쪽 끝 로고 복귀·실시간 TV 202채널·즐겨찾기·이어보기·검색·광고 제거·일시정지 복구는 그대로입니다.",
+  "sha256": "27a5a374e4db6294cf9448d93c35e8590430bc7f331455fe054a8175af8ce65f",
   "mirrorUrl": "https://bgl730910-dotcom.github.io/mytv-updates/version.json"
 }
