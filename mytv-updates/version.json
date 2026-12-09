@@ -1,8 +1,8 @@
 {
-  "versionCode": 37,
-  "versionName": "1.8.18",
-  "apkUrl": "https://raw.githubusercontent.com/bgl730910-dotcom/bgl730910-dotcom.github.io/main/mytv-updates/MyTV_v1.8.18_APK.apk",
-  "notes": "v1.8.18 - 지난 v1.8.17 에서 TV(DVD 박스)에서 본 영상이 로딩만 돌던 문제를 고쳤습니다. 이제 앱이 사이트 플레이어를 원본 그대로 불러오고, 광고 화면의 [닫고 재생] 단추 자리만 실제로 눌러 줍니다. 본 영상이 이미 재생 중이면 아무 것도 누르지 않고, 광고가 없는 화면에서도 하단 컨트롤(전체화면·PIP·배속)이 눌리지 않는 자리로 잡았습니다. 캐러셀·왼쪽 끝 로고 복귀·실시간 TV 202채널·즐겨찾기·이어보기·검색·광고 제거·일시정지 복구는 그대로입니다.",
-  "sha256": "27a5a374e4db6294cf9448d93c35e8590430bc7f331455fe054a8175af8ce65f",
+  "versionCode": 38,
+  "versionName": "1.8.19",
+  "apkUrl": "https://raw.githubusercontent.com/bgl730910-dotcom/bgl730910-dotcom.github.io/main/mytv-updates/MyTV_v1.8.19_APK.apk",
+  "notes": "v1.8.19 - v1.8.17·v1.8.18 에서 넣었던 재생 화면 광고 자리 누르기를 걷어 내고, 12월 6일 판(v1.8.16) 그대로 되돌린 판입니다. 영상·메뉴·광고 제거·캐러셀·왼쪽 끝 로고 복귀·실시간 TV 202채널·즐겨찾기·이어보기·검색·일시정지 복구는 v1.8.16 과 똑같이 동작합니다. 바뀐 것은 판번호뿐입니다.",
+  "sha256": "e14c5459309b6af0c5fdc1c7a991c542bd39db31e89ddf872de9c045583dfd00",
   "mirrorUrl": "https://bgl730910-dotcom.github.io/mytv-updates/version.json"
 }
