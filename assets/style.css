@@ -121,6 +121,17 @@ a:hover { text-decoration: underline; }
 .btn-primary:hover { background: #3a322a; text-decoration: none; }
 .btn-ghost { background: transparent; color: var(--ink); border-color: var(--line); }
 .btn-ghost:hover { background: var(--paper-2); text-decoration: none; }
+.btn-naver { background: #03c75a; color: #fff; border-color: #03c75a; box-shadow: var(--shadow); }
+.btn-naver:hover { background: #02b152; border-color: #02b152; text-decoration: none; }
+
+/* channel shortcuts (예약 · 지도 · 블로그 · 유튜브) */
+.channels { display: flex; flex-wrap: wrap; gap: 8px 10px; margin-top: 18px; }
+.channels a {
+  display: inline-block; padding: 8px 14px; border: 1px solid var(--line);
+  border-radius: 999px; background: var(--white); font-size: 14.5px; color: var(--ink-soft);
+}
+.channels a:hover { border-color: var(--bronze); color: var(--bronze-dk); text-decoration: none; }
+.channels-note { margin-top: 10px; font-size: 13.5px; color: var(--ink-mute); }
 .hero .meta {
   margin-top: 26px; display: flex; flex-wrap: wrap; gap: 8px 22px;
   font-size: 14.5px; color: var(--ink-mute);
@@ -296,6 +307,8 @@ h2 {
 .article-cta h2 { margin-top: 0; font-size: 21px; }
 .article-cta p { color: var(--ink-soft); margin: 0 0 18px; }
 .article-cta .btn { font-size: 16px; padding: 13px 22px; }
+.article-cta .channels { margin-top: 16px; }
+.article-cta .channels a { font-size: 14px; padding: 7px 12px; }
 
 .related { max-width: 40em; margin: 34px auto 0; }
 .related h2 { font-size: 19px; margin: 0 0 12px; }
@@ -322,7 +335,8 @@ h2 {
 }
 .call-bar a { flex: 1; text-align: center; padding: 12px 8px; border-radius: 10px; font-weight: 700; font-size: 15.5px; }
 .call-bar .c1 { background: var(--bronze); color: #fff; }
-.call-bar .c2 { background: rgba(255, 255, 255, .12); color: #f4eee1; }
+.call-bar .c2 { background: #03c75a; color: #fff; }
+.call-bar .c3 { background: rgba(255, 255, 255, .12); color: #f4eee1; }
 @media (max-width: 780px) {
   .call-bar { display: flex; }
   body { padding-bottom: 74px; }
