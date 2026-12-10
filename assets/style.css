@@ -261,6 +261,11 @@ h2 {
 .info .row .k { color: #b3a58d; min-width: 62px; flex: none; }
 .info .row .v { color: #f4eee1; }
 .info a { color: #e8d6ac; }
+.info .channels a {
+  background: rgba(255, 255, 255, .05); border-color: rgba(232, 214, 172, .32); color: #f4eee1;
+}
+.info .channels a:hover { border-color: #e8d6ac; color: #fffdf8; text-decoration: none; }
+.info .channels-note { color: #b3a58d; }
 .info .btn-primary { background: var(--bronze); color: #fff; margin-top: 24px; }
 .info .btn-primary:hover { background: #9c7a45; }
 
