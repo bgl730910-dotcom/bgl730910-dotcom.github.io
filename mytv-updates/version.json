@@ -3,6 +3,6 @@
   "versionName": "1.8.22",
   "apkUrl": "https://raw.githubusercontent.com/bgl730910-dotcom/bgl730910-dotcom.github.io/main/mytv-updates/MyTV_v1.8.22_APK.apk",
   "notes": "v1.8.22 - TV 다시보기에 누누티비(nooo44.tv)를 더했습니다. 누누티비 화면의 도박 배너와 대피 안내 띠를 걷어내고, 목록·검색·회차 목록을 리모컨 방향키로 한 줄씩 움직이게 했습니다. 작품을 누르면 영상이 화면을 꽉 채우고, OK는 재생·일시정지, 좌우 키는 10초 뒤로·앞으로, 위 키는 도우미 바, 아래 키는 회차 목록입니다. 영상 창이 따로 떨어진 문서라 앱이 그 안에 작은 스크립트 한 조각을 넣어 영상을 직접 제어하므로 키가 씹히지 않고, 스크립트가 들어가지 못하면 예전 방식으로 그대로 동작합니다. 도우미 바 검색은 누누티비 안 검색 결과로 가고, 이어보기에는 실제 시청 페이지만 남습니다. TV비키·TV몬의 OK 한 번 재생·일시정지와 실시간 TV 202채널·즐겨찾기·이어보기·광고 제거·내장 사이트는 그대로입니다.",
-  "sha256": "3cf8ce788ac03a3f184b1d3ba74d7242928a15ebef3c1e155cec0069f71822d6",
+  "sha256": "d0db93216afd3a8258803ed1171a7350c385357f1757a66e4a4623546f202cae",
   "mirrorUrl": "https://bgl730910-dotcom.github.io/mytv-updates/version.json"
 }
