@@ -1,0 +1,9 @@
+{
+  "versionCode": 1,
+  "versionName": "1.0.0",
+  "apkUrl": "https://bgl730910-dotcom.github.io/boxoffice10-updates/BoxOffice10_v1.0.0.apk",
+  "sha256": "b394bc43ca2d99a127d28e5ab653d413bab4c29b8cc03eec2c2f59b080fd650f",
+  "size": 722465,
+  "notes": "박스오피스 10 v1.0.0 — 첫 배포\n· 한국·외국 영화/드라마/예능/다큐 8개 분류 107편을 실제 최신 자료로 채웠습니다\n· 작품마다 [신작] [인기] [박스오피스 N위] 표시\n· 작품을 누르면 줄거리·출연·감독·개봉일·평점·볼 수 있는 곳(극장·넷플릭스·티빙·웨이브·쿠팡플레이·디즈니+ 등)\n· [📋 제목 복사]로 My TV·토렌트 검색창에 바로 붙여넣기\n· 글씨 크기 3단계(보통/크게/아주 크게), 한 줄에 1작품씩 큼직한 카드\n· 로그인·API 키 입력 없이 목록 자동 갱신(하루 한 번 새 목록)",
+  "mirrorUrl": "https://raw.githubusercontent.com/bgl730910-dotcom/bgl730910-dotcom.github.io/main/boxoffice10-updates/version.json"
+}
