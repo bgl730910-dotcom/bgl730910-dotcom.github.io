@@ -2,8 +2,8 @@
   "versionCode": 1,
   "versionName": "1.0.0",
   "apkUrl": "https://bgl730910-dotcom.github.io/mydrive/MyDrive_v1.0.0.apk",
-  "sha256": "25a285952910517ef7065255078b87dd6ff5ee950782d26a4a3997d48040b6ca",
-  "size": 5950226,
+  "sha256": "318873bb5b5e9c53f340a37ccb9292cd50cbc62d9d7b6c1f65f44fede932789a",
+  "size": 5954322,
   "notes": "첫 배포: 유튜브 음악 검색·광고 없는 오디오 재생, 라디오 15채널, 화면 꺼짐·내비 병행 백그라운드 재생, 끊김 자동 복구, 오프라인 저장",
   "releasedAt": "2026-12-17"
 }
