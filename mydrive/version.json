@@ -1,9 +1,9 @@
 {
-  "versionCode": 1,
-  "versionName": "1.0.0",
-  "apkUrl": "https://bgl730910-dotcom.github.io/mydrive/MyDrive_v1.0.0.apk",
-  "sha256": "318873bb5b5e9c53f340a37ccb9292cd50cbc62d9d7b6c1f65f44fede932789a",
-  "size": 5954322,
-  "notes": "첫 배포: 유튜브 음악 검색·광고 없는 오디오 재생, 라디오 15채널, 화면 꺼짐·내비 병행 백그라운드 재생, 끊김 자동 복구, 오프라인 저장",
+  "versionCode": 2,
+  "versionName": "1.0.1",
+  "apkUrl": "https://bgl730910-dotcom.github.io/mydrive/MyDrive_v1.0.1.apk",
+  "sha256": "7d75215dc56f807b00d4e731a0213bb3a8a92ee4a09bee2ad9f5ed27c88f3f4e",
+  "size": 5958418,
+  "notes": "v1.0.1 수정: ① 유튜브 오디오 주소 추출이 안 되던 문제(안드로이드 13 전용 메서드를 불러 생긴 NoSuchMethodError) 해결 ② 라디오 [이전]/[다음]으로 방송국 15개 전환(끝에서 처음으로) ③ 오프라인 저장 점검 — 덜 받은 파일·빈 응답을 '저장 완료'로 처리하던 것 수정, 주소 만료 시 새 주소로 재시도",
   "releasedAt": "2026-12-17"
 }
