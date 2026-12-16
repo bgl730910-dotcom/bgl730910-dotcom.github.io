@@ -1,8 +1,8 @@
 {
-  "versionCode": 43,
-  "versionName": "1.8.24",
-  "apkUrl": "https://raw.githubusercontent.com/bgl730910-dotcom/bgl730910-dotcom.github.io/main/mytv-updates/MyTV_v1.8.24_APK.apk",
-  "notes": "v1.8.24 - ① 메뉴에 [K박스 TV] 가 생겼습니다. 홈 화면 '실시간' 줄 온에어TV 옆에 있고, OK 로 들어가면 앱 안에서 바로 켜집니다(한국어 화면). 지상파·종편(KBS 1TV·2TV, MBC, SBS, EBS, JTBC, MBN, TV조선…), 뉴스(YTN·연합뉴스TV·채널A 뉴스…), 드라마·예능, 스포츠, 지역방송(KNN 부산·KBC 광주·TBC 대구·JIBS 제주), 해외(KBS WORLD·아리랑TV·NHK World·Sky News…), 라디오 80개, 팟캐스트, 지난 방송, 편성표까지 284채널입니다. ② 리모컨은 방향키로 채널 카드와 위쪽 메뉴를 옮기고, OK 로 재생·일시정지, BACK 으로 채널 목록/설정 창 → 영상 → 뒤로 순서로 닫힙니다. ③ K박스 TV 는 '실시간' 이라 이어보기에 저장되지 않습니다(v1.8.23 과 같은 기준). 보던 채널은 사이트가 스스로 기억합니다. ④ 오래된 안드로이드 7 박스에서 목록이 비어 보이면 Play 스토어에서 'Android System WebView' 를 업데이트해 주세요 — 그런 기기에서는 앱이 한 번 알려 드립니다. 실시간 TV 202채널·온에어TV·TVMON·TVWIKI·후후티비·야스닷컴·누누티비·이어보기·즐겨찾기·도우미 바·업데이트 확인은 그대로입니다.",
-  "sha256": "7da049d2eeff727bb19bcf41c2f0375bcfad6cb3f0f58a9a79cabe1f2e2545d9",
+  "versionCode": 44,
+  "versionName": "1.8.25",
+  "apkUrl": "https://raw.githubusercontent.com/bgl730910-dotcom/bgl730910-dotcom.github.io/main/mytv-updates/MyTV_v1.8.25_APK.apk",
+  "notes": "v1.8.25 - 왼쪽 메뉴(사이드바)에 [K박스 TV] 를 넣었습니다. 메뉴가 '홈 → K박스 TV → 실시간 → 실시간 TV → 올 라이브 TV → TV 다시보기 → 이어보기 → 즐겨찾기 → 검색 → 사이트 관리 → 업데이트 확인' 순서가 되었고, K박스 TV 는 두 번째라 앱을 열면 스크롤 없이 바로 보입니다. 그 줄에서 OK 를 누르면 K박스 TV 가 앱 안에서 한국어 화면으로 켜집니다(홈 '실시간' 줄의 K박스 TV 카드도 그대로 있습니다). K박스 TV 안의 리모컨은 예전 그대로 — 방향키로 채널 카드·위쪽 메뉴, OK 로 재생·일시정지, BACK 으로 채널 목록/설정 창 → 영상 → 뒤로 순서로 닫힙니다. '실시간' 이라 이어보기에는 저장되지 않습니다. 실시간 TV 202채널·온에어TV·TVMON·TVWIKI·후후티비·야스닷컴·누누티비·이어보기·즐겨찾기·도우미 바·업데이트 확인은 그대로입니다. ※ 왼쪽 메뉴에 K박스 TV 가 보이면 업데이트가 제대로 된 것이고, 안 보이면 예전 판이니 다시 설치해 주세요.",
+  "sha256": "f2376803ade634b181fdf6dc6f6bc2826a4c2e7dafebfbcfd233cee5683ebc16",
   "mirrorUrl": "https://bgl730910-dotcom.github.io/mytv-updates/version.json"
 }
