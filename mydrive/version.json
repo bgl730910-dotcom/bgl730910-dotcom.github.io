@@ -2,7 +2,7 @@
   "versionCode": 2,
   "versionName": "1.0.1",
   "apkUrl": "https://bgl730910-dotcom.github.io/mydrive/MyDrive_v1.0.1.apk",
-  "sha256": "7d75215dc56f807b00d4e731a0213bb3a8a92ee4a09bee2ad9f5ed27c88f3f4e",
+  "sha256": "eefe0affdb125a241b52efcb6c198f3ec6a04958d3fff1c7cc9f6b6aaf188d69",
   "size": 5958418,
   "notes": "v1.0.1 수정: ① 유튜브 오디오 주소 추출이 안 되던 문제(안드로이드 13 전용 메서드를 불러 생긴 NoSuchMethodError) 해결 ② 라디오 [이전]/[다음]으로 방송국 15개 전환(끝에서 처음으로) ③ 오프라인 저장 점검 — 덜 받은 파일·빈 응답을 '저장 완료'로 처리하던 것 수정, 주소 만료 시 새 주소로 재시도",
   "releasedAt": "2026-12-17"
