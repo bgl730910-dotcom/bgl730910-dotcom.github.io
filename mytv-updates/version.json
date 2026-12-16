@@ -1,8 +1,8 @@
 {
-  "versionCode": 44,
-  "versionName": "1.8.25",
-  "apkUrl": "https://raw.githubusercontent.com/bgl730910-dotcom/bgl730910-dotcom.github.io/main/mytv-updates/MyTV_v1.8.25_APK.apk",
-  "notes": "v1.8.25 - 왼쪽 메뉴(사이드바)에 [K박스 TV] 를 넣었습니다. 메뉴가 '홈 → K박스 TV → 실시간 → 실시간 TV → 올 라이브 TV → TV 다시보기 → 이어보기 → 즐겨찾기 → 검색 → 사이트 관리 → 업데이트 확인' 순서가 되었고, K박스 TV 는 두 번째라 앱을 열면 스크롤 없이 바로 보입니다. 그 줄에서 OK 를 누르면 K박스 TV 가 앱 안에서 한국어 화면으로 켜집니다(홈 '실시간' 줄의 K박스 TV 카드도 그대로 있습니다). K박스 TV 안의 리모컨은 예전 그대로 — 방향키로 채널 카드·위쪽 메뉴, OK 로 재생·일시정지, BACK 으로 채널 목록/설정 창 → 영상 → 뒤로 순서로 닫힙니다. '실시간' 이라 이어보기에는 저장되지 않습니다. 실시간 TV 202채널·온에어TV·TVMON·TVWIKI·후후티비·야스닷컴·누누티비·이어보기·즐겨찾기·도우미 바·업데이트 확인은 그대로입니다. ※ 왼쪽 메뉴에 K박스 TV 가 보이면 업데이트가 제대로 된 것이고, 안 보이면 예전 판이니 다시 설치해 주세요.",
-  "sha256": "f2376803ade634b181fdf6dc6f6bc2826a4c2e7dafebfbcfd233cee5683ebc16",
+  "versionCode": 45,
+  "versionName": "1.8.26",
+  "apkUrl": "https://raw.githubusercontent.com/bgl730910-dotcom/bgl730910-dotcom.github.io/main/mytv-updates/MyTV_v1.8.26_APK.apk",
+  "notes": "v1.8.26 - K박스 TV 화면 아래에 자꾸 뜨던 'KBOX TV 앱으로 보기 · 화면 꺼도 라디오가 계속 · 무료 [설치] [나중에]' 배너를 없앴습니다. 이 배너는 tv.kbox.uk 사이트 스크립트가 영상·라디오를 60초쯤 재생하면 화면 아래에 스스로 띄우던 것입니다(.app-banner). 앱은 K박스 TV 페이지에서 배너(.app-banner)에만 display:none !important 를 넣고, 배너가 body 에 붙는 순간 그 노드만 지우며, 사이트가 스스로 닫을 때 쓰는 기록(ktv:appban)에 done=1·no=3 을 합쳐 다음부터는 사이트가 배너를 아예 만들지 않게 했습니다. K박스 TV 의 영상·채널 목록·설정·도움말·더보기·최소화·리모컨(BACK 3단계), 다른 사이트, 실시간 TV 202채널, 온에어TV, TVMON·TVWIKI·후후티비·야스닷컴·누누티비, 이어보기·편집, 즐겨찾기, 도우미 바, 업데이트 확인은 한 줄도 손대지 않았습니다. ※ K박스 TV 에서 1분쯤 재생해도 화면 아래 그 배너가 안 뜨면 업데이트가 제대로 된 것입니다.",
+  "sha256": "2795feb47ecdbb9926f1dcddb7eb53c49a23a1188fbbc51d621333bec8f179e3",
   "mirrorUrl": "https://bgl730910-dotcom.github.io/mytv-updates/version.json"
 }
