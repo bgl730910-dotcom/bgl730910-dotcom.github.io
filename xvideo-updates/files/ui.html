@@ -1,0 +1,1685 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>X 영상 검색 v2.1</title>
+<style>
+  :root {
+    --bg: #0b0f19;
+    --panel: #121a2a;
+    --panel2: #172136;
+    --card: #141c2e;
+    --card-hover: #1a2439;
+    --border: #253148;
+    --border-soft: #1d2740;
+    --text: #e9eef8;
+    --muted: #8e9ab2;
+    --primary: #3b82f6;
+    --primary-hover: #2f6fe0;
+    --accent: #8b5cf6;
+    --accent-hover: #7c4ceb;
+    --ok: #22c55e;
+    --warn: #f59e0b;
+    --bad: #ef4444;
+    --shadow: 0 10px 30px rgba(0,0,0,.35);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: radial-gradient(1200px 600px at 15% -10%, #1a2545 0%, var(--bg) 55%) no-repeat, var(--bg);
+    color: var(--text);
+    font-family: "Malgun Gothic", "맑은 고딕", "Apple SD Gothic Neo", "Segoe UI", system-ui, sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+    min-height: 100vh;
+  }
+  .hidden { display: none !important; }
+  button { font-family: inherit; }
+  .wrap { max-width: 1480px; margin: 0 auto; padding: 0 22px 30px; }
+
+  /* ---------- 상단 바 ---------- */
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    padding: 16px 4px 14px;
+    flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 14px; }
+  .logo {
+    width: 46px; height: 46px; border-radius: 13px;
+    background: linear-gradient(135deg, #1d9bf0, #8b5cf6);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px; font-weight: 800; color: #fff;
+    box-shadow: 0 6px 18px rgba(59,130,246,.35);
+  }
+  .title-row { display: flex; align-items: baseline; gap: 8px; }
+  .title { font-size: 21px; font-weight: 800; letter-spacing: -.2px; }
+  .ver { font-size: 12px; color: #b9c4da; background: #1e2a44; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--border); }
+  .sub { font-size: 12.5px; color: var(--muted); }
+  .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+  .btn {
+    border: 1px solid var(--border);
+    background: var(--panel2);
+    color: var(--text);
+    border-radius: 10px;
+    padding: 10px 16px;
+    font-size: 14.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .15s, border-color .15s, transform .05s, opacity .15s;
+    white-space: nowrap;
+  }
+  .btn:hover:not(:disabled) { background: #222f4b; border-color: #33436a; }
+  .btn:active:not(:disabled) { transform: translateY(1px); }
+  .btn:disabled { opacity: .45; cursor: not-allowed; }
+  .btn.primary { background: linear-gradient(180deg, #4b8df8, #2f6fe0); border-color: #3f7de6; color: #fff; }
+  .btn.primary:hover:not(:disabled) { background: linear-gradient(180deg, #5c9afb, #3b7cf0); }
+  .btn.accent { background: linear-gradient(180deg, #9b6ff8, #7c4ceb); border-color: #8a5ef2; color: #fff; }
+  .btn.accent:hover:not(:disabled) { background: linear-gradient(180deg, #a97ffb, #8b5cf6); }
+  .btn.warn { background: #f59e0b; border-color: #f59e0b; color: #1a1200; }
+  .btn.warn:hover:not(:disabled) { background: #ffae1f; }
+  .btn.ghost { background: transparent; }
+  .btn.ghost:hover:not(:disabled) { background: #1e2942; }
+  .btn.danger:hover:not(:disabled) { border-color: #b93838; background: #3a1c22; color: #ffb4b4; }
+  .btn.big { padding: 14px 26px; font-size: 17px; border-radius: 12px; }
+  .btn.small { padding: 7px 12px; font-size: 13px; border-radius: 8px; }
+  .btn.wide { width: 100%; padding: 14px; font-size: 16px; margin-top: 12px; }
+  .btn.icon { padding: 8px 12px; }
+
+  .chip {
+    display: inline-flex; align-items: center; gap: 8px;
+    border-radius: 999px; padding: 9px 16px; font-size: 13.5px; font-weight: 700;
+    border: 1px solid var(--border); background: var(--panel); color: var(--text); cursor: pointer;
+  }
+  .chip .dot { width: 9px; height: 9px; border-radius: 50%; background: #6b7a96; display: inline-block; }
+  .chip.ok { border-color: #1d5e37; background: #10291c; color: #86efac; }
+  .chip.ok .dot { background: var(--ok); box-shadow: 0 0 8px rgba(34,197,94,.8); }
+  .chip.bad { border-color: #6b4b12; background: #2a2010; color: #fcd34d; }
+  .chip.bad .dot { background: var(--warn); }
+  .chip.warn { border-color: #4c3a75; background: #221a38; color: #d8c8ff; }
+  .chip.warn .dot { background: var(--accent); animation: pulse 1.2s infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
+
+  /* ---------- 검색바 ---------- */
+  .searchbar {
+    display: flex; gap: 10px; align-items: stretch;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 12px;
+    box-shadow: var(--shadow);
+  }
+  .searchbar input#q {
+    flex: 1; min-width: 180px;
+    background: #0d1322; color: var(--text);
+    border: 1px solid var(--border); border-radius: 11px;
+    padding: 0 18px; height: 54px; font-size: 18px; font-weight: 600; outline: none;
+  }
+  .searchbar input#q::placeholder { color: #63708a; font-weight: 400; }
+  .searchbar input#q:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(59,130,246,.22); }
+  .searchbar select#scrolls {
+    background: #0d1322; color: var(--text); border: 1px solid var(--border);
+    border-radius: 11px; padding: 0 12px; height: 54px; font-size: 14.5px; font-family: inherit; outline: none; cursor: pointer;
+  }
+  .searchbar select#mode {
+    background: #0d1322; color: var(--text); border: 1px solid var(--border);
+    border-radius: 11px; padding: 0 12px; height: 54px; font-size: 14.5px; font-family: inherit; outline: none; cursor: pointer;
+    min-width: 188px; flex: none;
+  }
+  .searchbar select#mode:focus, .searchbar select#scrolls:focus { border-color: var(--primary); }
+
+  /* ---------- 힌트 줄 ---------- */
+  .hintbar {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 8px 4px 0; flex-wrap: wrap;
+  }
+  .hintbar .tip { font-size: 12.5px; color: #8f9cb6; line-height: 1.5; }
+  .hintbar .tip b { color: #ffd479; font-weight: 700; }
+
+  .ver-inline {
+    font-size: 11.5px; color: #b9c4da; background: #1e2a44;
+    padding: 1px 6px; border-radius: 999px; border: 1px solid var(--border); margin-left: 2px;
+  }
+  .btn.upd-new { border-color: #3f7de6; background: #16305a; color: #cfe2ff; }
+
+  /* ---------- 안내 배너 ---------- */
+  .banner {
+    display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    border-radius: 13px; padding: 13px 16px; margin-top: 14px; border: 1px solid var(--border);
+    background: var(--panel);
+  }
+  .banner.warn { border-color: #6b5417; background: #2a2213; }
+  .banner.err { border-color: #703030; background: #2c1717; color: #ffc4c4; }
+  .banner.ok { border-color: #1f5a3a; background: #10261b; }
+  .banner.info { border-color: #2c5f9a; background: #10243c; }
+  .banner.info .banner-text small { color: #a8c8ec; }
+  .banner .banner-text b { font-size: 15px; }
+  .banner .banner-text small { display: block; color: #c9b98b; font-size: 12.5px; margin-top: 2px; }
+  .banner.err .banner-text small { color: #e9a3a3; }
+
+  /* ---------- 진행 표시 ---------- */
+  .progress-row {
+    display: flex; align-items: center; gap: 12px;
+    margin-top: 14px; padding: 12px 16px;
+    background: var(--panel); border: 1px solid var(--border); border-radius: 13px;
+  }
+  .progress-row .bar { flex: 1; height: 10px; border-radius: 999px; background: #0d1424; overflow: hidden; border: 1px solid var(--border-soft); }
+  .progress-row .bar .fill { height: 100%; width: 0%; background: linear-gradient(90deg, #3b82f6, #8b5cf6); transition: width .3s; border-radius: 999px; }
+  .dl-label { font-weight: 700; font-size: 14px; white-space: nowrap; }
+  .spinner {
+    width: 18px; height: 18px; border-radius: 50%;
+    border: 3px solid rgba(139,92,246,.25); border-top-color: #8b5cf6;
+    animation: spin .8s linear infinite; flex: none;
+  }
+  .spinner.big { width: 40px; height: 40px; border-width: 4px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ---------- 결과 액션 바 ---------- */
+  .actionbar {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    margin-top: 16px; padding: 4px 2px;
+  }
+  .result-info { font-size: 15px; color: #c8d2e6; }
+  .result-info b { font-size: 19px; color: #fff; }
+  .action-buttons { display: flex; gap: 8px; flex-wrap: wrap; }
+
+  /* ---------- 예약 대기열 ---------- */
+  .panel {
+    margin-top: 14px; background: var(--panel); border: 1px solid #4a3a7d;
+    border-radius: 14px; padding: 12px 14px;
+    box-shadow: 0 6px 22px rgba(124,76,235,.12);
+  }
+  .panel-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+  .panel-title { font-weight: 800; font-size: 15px; color: #d9caff; }
+  #schedSummary { font-size: 12.5px; }
+  .muted { color: var(--muted); }
+  .sched-row {
+    display: flex; align-items: center; gap: 12px;
+    background: #151d31; border: 1px solid var(--border-soft); border-radius: 11px;
+    padding: 10px 12px; margin-top: 8px; flex-wrap: wrap;
+  }
+  .sched-row.st-running { border-color: #2c5f9a; background: #122036; }
+  .sched-row.st-done { opacity: .82; }
+  .sched-icon { font-size: 22px; width: 30px; text-align: center; }
+  .sched-main { flex: 1; min-width: 220px; }
+  .sched-line1 { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; font-size: 14.5px; }
+  .sched-line1 b { font-size: 15.5px; }
+  .sched-cd { color: #c4b5fd; font-weight: 700; font-variant-numeric: tabular-nums; font-size: 13.5px; }
+  .sched-line2 { font-size: 12.5px; color: #b7c2d9; margin-top: 2px; }
+  .sched-status { flex: none; }
+  .sched-actions { display: flex; gap: 6px; flex: none; }
+
+  /* ---------- 배지 ---------- */
+  .badge {
+    display: inline-block; padding: 3px 9px; border-radius: 999px;
+    font-size: 11.5px; font-weight: 800; letter-spacing: .1px; white-space: nowrap;
+    border: 1px solid transparent;
+  }
+  .badge.b-idle { background: #243049; color: #a9b6d0; border-color: #33425f; }
+  .badge.b-queue { background: #2a2f55; color: #b9c4ff; border-color: #4655a3; }
+  .badge.b-run { background: #173a63; color: #9cd0ff; border-color: #2f6db8; animation: pulse 1.3s infinite; }
+  .badge.b-done { background: #123a26; color: #8ef0b4; border-color: #237a4d; }
+  .badge.b-saved { background: #262a3b; color: #b8c1d9; border-color: #3d4660; }
+  .badge.b-fail { background: #471a1a; color: #ffb1b1; border-color: #823333; }
+
+  /* ---------- 카드 그리드 ---------- */
+  .grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 16px; margin-top: 14px;
+  }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 15px;
+    overflow: hidden; display: flex; flex-direction: column;
+    transition: transform .12s, border-color .12s, box-shadow .12s;
+  }
+  .card:hover { transform: translateY(-2px); border-color: #33456b; box-shadow: 0 12px 26px rgba(0,0,0,.35); background: var(--card-hover); }
+  .thumb {
+    position: relative; aspect-ratio: 16 / 9; background: #070b14; cursor: pointer; overflow: hidden;
+  }
+  .thumb-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 2; }
+  .thumb-fallback {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    font-size: 50px; color: #3a4a6b;
+    background: linear-gradient(135deg, #0e1628, #1a2440);
+  }
+  .thumb-play {
+    position: absolute; inset: 0; z-index: 3; display: flex; align-items: center; justify-content: center;
+    font-size: 30px; color: #fff; text-shadow: 0 2px 12px rgba(0,0,0,.8);
+    opacity: 0; transition: opacity .15s; background: rgba(0,0,0,.25);
+  }
+  .thumb:hover .thumb-play { opacity: 1; }
+  .thumb .badge { position: absolute; top: 10px; left: 10px; z-index: 4; box-shadow: 0 2px 8px rgba(0,0,0,.4); }
+  .card-body { padding: 12px 14px 13px; display: flex; flex-direction: column; gap: 9px; flex: 1; }
+  .author { display: flex; align-items: center; gap: 9px; }
+  .avatar {
+    position: relative; width: 36px; height: 36px; border-radius: 50%; overflow: hidden; flex: none;
+    background: linear-gradient(135deg, #3b6fd4, #7c4ceb); display: flex; align-items: center; justify-content: center;
+    font-weight: 800; color: #fff; font-size: 15px;
+  }
+  .avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 2; }
+  .names { min-width: 0; flex: 1; }
+  .name { font-weight: 800; font-size: 14.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .handle { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .when { font-size: 12px; color: var(--muted); flex: none; }
+  .text {
+    font-size: 14px; color: #d6deee; line-height: 1.45;
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+    min-height: 42px; word-break: break-word;
+  }
+  .card-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 5px; }
+  .check { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: #c0cbe0; cursor: pointer; user-select: none; }
+  .check input { width: 17px; height: 17px; accent-color: #3b82f6; cursor: pointer; }
+  .card-btns { display: flex; gap: 6px; }
+  .card-progress { display: flex; align-items: center; gap: 8px; }
+  .card-progress .bar { flex: 1; height: 8px; border-radius: 999px; background: #0d1424; overflow: hidden; border: 1px solid var(--border-soft); }
+  .card-progress .fill { height: 100%; width: 0%; background: linear-gradient(90deg, #3b82f6, #8b5cf6); transition: width .3s; }
+  .card-progress .pct { font-size: 12px; color: #9fb0d0; width: 44px; text-align: right; font-variant-numeric: tabular-nums; }
+
+  /* ---------- 빈 화면 / 푸터 ---------- */
+  .empty {
+    margin: 46px auto 20px; max-width: 560px; text-align: center; color: var(--muted);
+    border: 1px dashed #2a3752; border-radius: 18px; padding: 42px 24px; background: rgba(18,26,42,.55);
+  }
+  .empty .big-emoji { font-size: 46px; margin-bottom: 10px; }
+  .empty b { color: #c9d5ea; font-size: 17px; display: block; margin-bottom: 6px; }
+  .foot { margin-top: 26px; text-align: center; color: #5d6b85; font-size: 12px; }
+  .foot code { color: #7f90ad; }
+
+  /* ---------- 모달 ---------- */
+  .modal {
+    position: fixed; inset: 0; z-index: 100; background: rgba(3,6,14,.8);
+    backdrop-filter: blur(4px);
+    display: flex; align-items: center; justify-content: center; padding: 20px;
+  }
+  .modal-card {
+    width: min(940px, 96vw); max-height: 94vh; overflow: auto;
+    background: #111929; border: 1px solid #2c3a58; border-radius: 18px; box-shadow: 0 24px 70px rgba(0,0,0,.6);
+  }
+  .modal-card.small { width: min(520px, 96vw); }
+  .modal-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px 10px; }
+  .modal-title { font-size: 16.5px; font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .video-wrap { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; }
+  .video-wrap video { width: 100%; height: 100%; display: block; background: #000; outline: none; }
+  .video-overlay {
+    position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+    background: rgba(4,8,16,.82); color: #d6e0f5; font-size: 15px; text-align: center; padding: 20px;
+  }
+  .video-overlay .big-emoji { font-size: 36px; }
+  .modal-meta { padding: 12px 18px 4px; color: #c5d0e6; font-size: 14px; max-height: 92px; overflow: auto; white-space: pre-wrap; word-break: break-word; }
+  .modal-foot { display: flex; align-items: center; gap: 12px; padding: 12px 18px 16px; flex-wrap: wrap; }
+  .pv-status { flex: 1; min-width: 150px; font-size: 13.5px; color: #a9d3b9; font-weight: 700; }
+  .pv-status.err { color: #ffb1b1; }
+  .link { color: #8ab4ff; font-size: 13px; text-decoration: none; }
+  .link:hover { text-decoration: underline; }
+  .modal-body { padding: 6px 18px 18px; }
+  .sm-info { background: #0e1524; border: 1px solid var(--border-soft); border-radius: 10px; padding: 10px 13px; font-size: 14px; color: #cdd7ec; }
+  .sm-info b { color: #fff; }
+  .quick-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 14px 0 4px; }
+  .quick-row .btn { padding: 11px 6px; font-size: 13.5px; }
+  .quick-row .btn.active { border-color: var(--accent); background: #2a2050; color: #e2d7ff; }
+  .field-label { display: block; font-size: 12.5px; color: var(--muted); margin: 12px 0 6px; }
+  #smTime {
+    width: 100%; background: #0c1220; color: var(--text); border: 1px solid var(--border);
+    border-radius: 10px; padding: 13px 14px; font-size: 17px; font-weight: 700; font-family: inherit; outline: none;
+    letter-spacing: .3px;
+  }
+  #lkText, #lkKeyword {
+    width: 100%; background: #0c1220; color: var(--text); border: 1px solid var(--border);
+    border-radius: 10px; padding: 12px 14px; font-size: 14.5px; font-family: inherit; outline: none;
+    resize: vertical; line-height: 1.55;
+  }
+  #lkText { min-height: 132px; font-family: Consolas, "Malgun Gothic", monospace; font-size: 13.5px; }
+  #lkText:focus, #lkKeyword:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(59,130,246,.22); }
+  #upgradeOverlay .modal-card { padding: 30px 26px; text-align: center; }
+  #upgradeOverlay .spinner { margin: 0 auto 16px; }
+  #upgradeOverlay .up-title { font-size: 17.5px; font-weight: 800; }
+  #smTime:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(139,92,246,.25); }
+  .sm-preview { font-size: 13px; margin-top: 8px; min-height: 19px; }
+  .sm-preview b { color: #e2d7ff; }
+  .sm-error { color: #ff9d9d; font-size: 13px; margin-top: 6px; }
+  .small-note { font-size: 12px; margin-top: 10px; line-height: 1.5; }
+
+  /* ---------- 토스트 ---------- */
+  .toasts { position: fixed; right: 20px; bottom: 20px; z-index: 200; display: flex; flex-direction: column; gap: 8px; max-width: 420px; }
+  .toast {
+    background: #1c2740; border: 1px solid #33456b; border-left: 4px solid #3b82f6;
+    color: #e6ecf9; padding: 11px 15px; border-radius: 10px; font-size: 13.5px; font-weight: 600;
+    box-shadow: 0 10px 26px rgba(0,0,0,.45); animation: toastIn .2s ease-out;
+  }
+  .toast.ok { border-left-color: var(--ok); }
+  .toast.err { border-left-color: var(--bad); }
+  .toast.info { border-left-color: var(--primary); }
+  .toast.out { opacity: 0; transform: translateY(6px); transition: all .3s; }
+  @keyframes toastIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+  .bye { opacity: .35; pointer-events: none; }
+
+  @media (max-width: 760px) {
+    .searchbar { flex-wrap: wrap; }
+    .searchbar input#q { flex-basis: 100%; }
+    .quick-row { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">X</div>
+      <div>
+        <div class="title-row"><span class="title">X 영상 검색</span><span class="ver" id="appVer">v2.1.0</span></div>
+        <div class="sub">X(트위터) 공개 동영상을 최대한 많이 찾아 미리 보고, 골라서 내려받기</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button id="btnLogin" class="chip" title="X 로그인 상태 확인 / 로그인 창 열기">
+        <span class="dot"></span><span id="btnLoginText">로그인 확인 중...</span>
+      </button>
+      <button id="btnUpdate" class="btn ghost" title="새 버전 확인 / 업그레이드">🔄 업데이트 <span id="btnUpdateVer" class="ver-inline">v2.1.0</span></button>
+      <button id="btnFolder" class="btn ghost" title="downloads 폴더 열기">📂 저장 폴더 열기</button>
+      <button id="btnQuit" class="btn ghost danger" title="프로그램 종료">✕ 종료</button>
+    </div>
+  </header>
+
+  <div id="updateBanner" class="banner info hidden">
+    <div class="banner-text">
+      <b id="updateBannerTitle">새 버전이 있습니다</b>
+      <small id="updateBannerDesc"></small>
+    </div>
+    <button id="btnUpgrade" class="btn primary">지금 업그레이드</button>
+  </div>
+
+  <section class="searchbar">
+    <select id="mode" title="검색 방식">
+      <option value="combo" selected>통합 많이 찾기 (추천)</option>
+      <option value="live">최신순 영상 (비팔로우 포함)</option>
+      <option value="foryou">내 추천 피드 (For You)</option>
+      <option value="video">인기 동영상</option>
+    </select>
+    <input id="q" type="text" placeholder="찾고 싶은 영상 검색어 (예: 고양이)" autocomplete="off" autofocus>
+    <select id="scrolls" title="결과를 더 불러오는 스크롤 횟수">
+      <option value="6">6회 (빠르게)</option>
+      <option value="10" selected>10회 (기본)</option>
+      <option value="20">20회 (많이)</option>
+      <option value="30">30회 (아주 많이)</option>
+    </select>
+    <button id="btnSearch" class="btn primary big">🔍 검색</button>
+  </section>
+
+  <div class="hintbar">
+    <span class="tip">💡 더 많이 찾으려면 — X 설정 &gt; 개인정보 및 안전 &gt; 표시되는 콘텐츠 &gt; <b>'민감한 콘텐츠 숨기기'</b> 해제</span>
+    <button id="btnAddLinks" class="btn ghost small">🔗 X 글 주소 직접 추가</button>
+  </div>
+
+  <div id="loginBanner" class="banner warn hidden">
+    <div class="banner-text">
+      <b id="loginBannerTitle">X 로그인이 필요합니다.</b>
+      <small id="loginBannerDesc">처음 한 번만 로그인하면 기억됩니다. 열린 로그인 창에서 X에 로그인하세요.</small>
+    </div>
+    <button id="btnLoginBanner" class="btn warn">X 로그인 창 열기</button>
+  </div>
+
+  <div id="connBanner" class="banner err hidden">
+    <div class="banner-text"><b>프로그램과 연결이 끊겼습니다.</b><small>프로그램 창이 닫혔는지 확인해 주세요. 다시 연결을 시도하는 중입니다...</small></div>
+  </div>
+
+  <div id="searchProgress" class="progress-row hidden">
+    <div class="spinner"></div>
+    <span id="searchProgressText">동영상을 찾는 중...</span>
+  </div>
+
+  <div id="searchError" class="banner err hidden">
+    <div class="banner-text"><b id="searchErrorText"></b></div>
+  </div>
+
+  <div id="resultBar" class="actionbar hidden">
+    <div class="result-info"><b id="resultCount">0</b>개의 동영상 <span id="resultKeyword" class="muted"></span></div>
+    <div class="action-buttons">
+      <button id="btnSelectAll" class="btn ghost">전체 선택</button>
+      <button id="btnSelectNone" class="btn ghost">선택 해제</button>
+      <button id="btnDownload" class="btn primary" disabled>⬇ 선택한 영상 다운로드 (0개)</button>
+      <button id="btnSchedule" class="btn accent" disabled>🕒 다운로드 예약 (0개)</button>
+    </div>
+  </div>
+
+  <div id="dlBanner" class="progress-row hidden">
+    <div class="dl-label" id="dlBannerText">다운로드 중...</div>
+    <div class="bar"><div id="dlBannerFill" class="fill"></div></div>
+    <button id="btnOpenLast" class="btn ghost small">📂 완료 폴더 열기</button>
+  </div>
+
+  <section id="schedulePanel" class="panel hidden">
+    <div class="panel-head">
+      <span class="panel-title">🕒 다운로드 예약 대기열</span>
+      <span id="schedSummary" class="muted"></span>
+    </div>
+    <div id="scheduleList"></div>
+  </section>
+
+  <main id="grid" class="grid"></main>
+
+  <div id="emptyState" class="empty">
+    <div class="big-emoji">🎬</div>
+    <b>X(트위터) 동영상을 검색해 보세요</b>
+    <span>위 검색창에 검색어를 넣고 <b style="display:inline">[검색]</b>을 누르면<br>공개 글 중 동영상만 모아서 카드로 보여 줍니다.<br>카드를 눌러 미리 보고, 원하는 영상만 골라 내려받으세요.</span>
+  </div>
+
+  <footer class="foot">
+    저장 위치: <code id="footPath">downloads\검색어\번호.mp4</code> · 이미 받은 영상은 다시 받지 않습니다 (downloads\archive.txt) · 예약은 <code>schedules.json</code> 에 저장됩니다
+  </footer>
+</div>
+
+<!-- ============ 미리보기 모달 ============ -->
+<div id="previewModal" class="modal hidden" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div class="modal-title" id="pvTitle">미리보기</div>
+      <button id="pvClose" class="btn ghost icon" title="닫기 (Esc)">✕</button>
+    </div>
+    <div class="video-wrap">
+      <video id="pvVideo" controls autoplay playsinline preload="metadata"></video>
+      <div id="pvLoading" class="video-overlay">
+        <div class="spinner big"></div>
+        <div id="pvLoadingText">영상 주소를 가져오는 중...</div>
+      </div>
+      <div id="pvError" class="video-overlay hidden"></div>
+    </div>
+    <div class="modal-meta" id="pvText"></div>
+    <div class="modal-foot">
+      <div id="pvDlStatus" class="pv-status"></div>
+      <a id="pvLink" class="link" href="#" target="_blank" rel="noopener">원본 글 보기 ↗</a>
+      <button id="pvDownload" class="btn primary">⬇ 이 영상 다운로드</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 예약 모달 ============ -->
+<div id="schedModal" class="modal hidden" role="dialog" aria-modal="true">
+  <div class="modal-card small">
+    <div class="modal-head">
+      <div class="modal-title">🕒 다운로드 예약</div>
+      <button id="smClose" class="btn ghost icon" title="닫기 (Esc)">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="sm-info">선택한 <b id="smCount">0</b>개 영상 · 검색어 <b id="smKeyword"></b></div>
+      <div class="quick-row">
+        <button class="btn ghost quick" data-min="10">10분 후</button>
+        <button class="btn ghost quick" data-min="30">30분 후</button>
+        <button class="btn ghost quick" data-min="60">1시간 후</button>
+        <button class="btn ghost quick" data-min="0" id="smCustom">✏️ 직접 시간 지정</button>
+      </div>
+      <label class="field-label" for="smTime">예약 시각 — HH:MM 또는 YYYY-MM-DD HH:MM</label>
+      <input id="smTime" type="text" placeholder="예: 14:30  또는  2026-12-19 09:00" autocomplete="off" spellcheck="false">
+      <div id="smPreview" class="sm-preview muted">시각을 입력하거나 위 간편 버튼을 누르세요.</div>
+      <div id="smError" class="sm-error hidden"></div>
+      <button id="smSubmit" class="btn accent wide">예약 등록</button>
+      <div class="muted small-note">프로그램이 열려 있는 동안 예약 시각이 되면 선택한 영상을 자동으로 내려받습니다. 예약은 <code>schedules.json</code> 에 저장되어 창을 닫았다 다시 열어도 유지됩니다.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ X 글 주소 직접 추가 모달 ============ -->
+<div id="linkModal" class="modal hidden" role="dialog" aria-modal="true">
+  <div class="modal-card small">
+    <div class="modal-head">
+      <div class="modal-title">🔗 X 글 주소 직접 추가</div>
+      <button id="lkClose" class="btn ghost icon" title="닫기 (Esc)">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="sm-info">
+        X 글 주소를 붙여넣으면 목록에 카드로 바로 추가됩니다.<br>
+        <span class="muted">한 줄에 하나씩, 여러 개도 한 꺼번에 됩니다. 예: https://x.com/아이디/status/1234567890</span>
+      </div>
+      <label class="field-label" for="lkText">X 글 주소</label>
+      <textarea id="lkText" placeholder="https://x.com/.../status/..." spellcheck="false" autocomplete="off"></textarea>
+      <label class="field-label" for="lkKeyword">저장 폴더 이름 (비우면 지금 검색어 / '직접추가')</label>
+      <input id="lkKeyword" type="text" placeholder="예: 직접추가" autocomplete="off" spellcheck="false">
+      <div id="lkError" class="sm-error hidden"></div>
+      <button id="lkSubmit" class="btn primary wide">목록에 추가</button>
+      <div class="muted small-note">추가한 카드는 미리보기·다운로드·예약을 그대로 쓸 수 있습니다.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 업그레이드 진행·완료 알림 ============ -->
+<div id="upgradeOverlay" class="modal hidden" role="dialog" aria-modal="true">
+  <div class="modal-card small">
+    <div class="spinner big"></div>
+    <div id="upgradeOverlayText" class="up-title">업그레이드 완료! 앱을 다시 시작합니다</div>
+    <div id="upgradeOverlayDesc" class="muted" style="margin-top:10px">잠시만 기다려 주세요. 창이 닫혔다가 새 버전으로 다시 열립니다.</div>
+  </div>
+</div>
+
+<div id="toasts" class="toasts"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  var S = null;                 // 마지막 /api/state 응답
+  var itemSig = '';             // 현재 그리드의 서명 (검색어 + id 목록)
+  var selected = {};            // id -> true (Set 대용)
+  var selectedCount = 0;
+  var lastEventId = 0;
+  var firstState = true;
+  var connected = true;
+  var quitting = false;
+  var polling = false;
+
+  var previewItem = null;
+  var previewToken = 0;
+
+  var schedIds = null;
+  var schedSig = '';
+  var schedModalOpen = false;
+  var schedQuickActive = null;
+  var upgrading = false;
+
+  var $ = function (id) { return document.getElementById(id); };
+
+  // ---------- 공통 도우미 ----------
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  var WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토'];
+
+  function fmtWhen(iso) {
+    if (!iso) return '';
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return '';
+    var now = new Date();
+    var y = d.getFullYear() !== now.getFullYear() ? d.getFullYear() + '.' : '';
+    return y + (d.getMonth() + 1) + '.' + d.getDate() + '.';
+  }
+
+  function fmtSchedTime(sec) {
+    var d = new Date(sec * 1000);
+    var now = new Date();
+    var a = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    var b = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var diff = Math.round((a - b) / 86400000);
+    var day;
+    if (diff === 0) day = '오늘';
+    else if (diff === 1) day = '내일';
+    else if (diff === -1) day = '어제';
+    else day = (d.getMonth() + 1) + '월 ' + d.getDate() + '일';
+    return day + ' (' + WEEKDAYS[d.getDay()] + ') ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+
+  function fmtDateTimeInput(d) {
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+
+  function fmtCountdown(ms) {
+    if (ms <= 0) return '곧 시작';
+    var s = Math.floor(ms / 1000);
+    var h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), ss = s % 60;
+    if (h >= 24) {
+      return Math.floor(h / 24) + '일 ' + pad2(h % 24) + ':' + pad2(m) + ':' + pad2(ss);
+    }
+    return pad2(h) + ':' + pad2(m) + ':' + pad2(ss);
+  }
+
+  function fmtRemain(ms) {
+    if (ms <= 0) return '곧 시작';
+    var s = Math.ceil(ms / 1000);
+    var h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), ss = s % 60;
+    var parts = [];
+    if (h) parts.push(h + '시간');
+    if (m) parts.push(m + '분');
+    if (ss || !parts.length) parts.push(ss + '초');
+    return parts.join(' ');
+  }
+
+  function toast(text, kind) {
+    if (!text) return;
+    var box = $('toasts');
+    while (box.children.length >= 4) box.removeChild(box.firstChild);
+    var el = document.createElement('div');
+    el.className = 'toast ' + (kind || 'info');
+    el.textContent = text;
+    box.appendChild(el);
+    setTimeout(function () {
+      el.classList.add('out');
+      setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 380);
+    }, 4500);
+  }
+
+  function postJSON(url, body) {
+    return fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body || {})
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (j) {
+        if (typeof j.ok === 'undefined') j.ok = r.ok;
+        return j;
+      });
+    }).catch(function (e) {
+      return { ok: false, error: '서버에 연결하지 못했습니다: ' + e };
+    });
+  }
+
+  // ---------- 상태 폴링 ----------
+  function poll() {
+    if (polling) return;
+    polling = true;
+    fetch('/api/state', { cache: 'no-store' })
+      .then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      })
+      .then(function (j) {
+        connected = true;
+        $('connBanner').classList.add('hidden');
+        applyState(j);
+      })
+      .catch(function () {
+        if (!quitting) {
+          connected = false;
+          $('connBanner').classList.remove('hidden');
+        }
+      })
+      .then(function () { polling = false; });
+  }
+  setInterval(poll, 700);
+
+  function applyState(s) {
+    S = s;
+
+    // 새 이벤트 → 토스트 (처음 상태에서는 기존 이벤트를 띄우지 않는다)
+    var events = s.events || [];
+    var maxId = lastEventId;
+    for (var i = 0; i < events.length; i++) {
+      if (events[i].id > maxId) maxId = events[i].id;
+    }
+    if (firstState) {
+      lastEventId = maxId;
+      firstState = false;
+    } else {
+      for (var k = 0; k < events.length; k++) {
+        if (events[k].id > lastEventId) {
+          toast(events[k].text, events[k].kind || 'info');
+        }
+      }
+      lastEventId = maxId;
+    }
+
+    renderLogin(s.login || {});
+    renderSearch(s.search || {});
+    renderUpdate(s.update || {});
+    syncItems(s);
+    updateDownloadBanner(s);
+    renderSchedules(s.schedules || []);
+    updatePreviewModalState(s);
+    if (s.download_dir) $('footPath').textContent = s.download_dir + '\\검색어\\번호.mp4';
+  }
+
+  // ---------- 업데이트 표시 ----------
+  function renderUpdate(u) {
+    if (!u) return;
+    if (u.current) {
+      $('appVer').textContent = 'v' + u.current;
+      $('btnUpdateVer').textContent = 'v' + u.current;
+    }
+    var btn = $('btnUpdate');
+    var banner = $('updateBanner');
+    var title = $('updateBannerTitle');
+    var desc = $('updateBannerDesc');
+    var up = $('btnUpgrade');
+    if (u.state === 'available' && u.has_update) {
+      banner.classList.remove('hidden');
+      title.textContent = '새 버전 v' + (u.latest || '') + '이 있습니다';
+      desc.textContent = (u.notes ? String(u.notes).replace(/\s*\n\s*/g, ' · ').slice(0, 220)
+                                  : '지금 업그레이드하면 새 기능을 바로 쓸 수 있습니다.');
+      up.classList.remove('hidden');
+      up.disabled = false;
+      up.textContent = '지금 업그레이드';
+      btn.classList.add('upd-new');
+      btn.title = '새 버전 v' + u.latest + ' — 누르면 업그레이드';
+    } else if (u.state === 'downloading') {
+      banner.classList.remove('hidden');
+      title.textContent = '업그레이드 중...';
+      desc.textContent = u.progress || '파일을 내려받아 검증하는 중입니다.';
+      up.classList.add('hidden');
+      btn.classList.remove('upd-new');
+    } else if (u.state === 'done') {
+      banner.classList.remove('hidden');
+      title.textContent = '업그레이드 완료';
+      desc.textContent = 'v' + (u.latest || '') + ' — 앱을 다시 시작합니다.';
+      up.classList.add('hidden');
+      btn.classList.remove('upd-new');
+    } else {
+      banner.classList.add('hidden');
+      btn.classList.remove('upd-new');
+      btn.title = (u.state === 'uptodate')
+        ? '이미 최신 버전입니다 (v' + (u.current || '') + ')'
+        : '새 버전 확인 / 업그레이드';
+    }
+  }
+
+  function showUpgradeOverlay(title, desc) {
+    $('upgradeOverlayText').textContent = title || '';
+    $('upgradeOverlayDesc').textContent = desc || '';
+    $('upgradeOverlay').classList.remove('hidden');
+  }
+
+  function hideUpgradeOverlay() {
+    $('upgradeOverlay').classList.add('hidden');
+  }
+
+  function applyUpgrade() {
+    if (upgrading) return;
+    upgrading = true;
+    $('btnUpgrade').disabled = true;
+    $('btnUpgrade').textContent = '업그레이드 중...';
+    showUpgradeOverlay('업그레이드 중...', '새 파일을 내려받아 SHA-256 으로 검증한 뒤 교체합니다. 잠시만 기다려 주세요.');
+    postJSON('/api/update/apply', {}).then(function (j) {
+      if (!j.ok) {
+        upgrading = false;
+        hideUpgradeOverlay();
+        $('btnUpgrade').disabled = false;
+        $('btnUpgrade').textContent = '지금 업그레이드';
+        toast(j.message || j.error || '업그레이드에 실패했습니다.', 'err');
+        poll();
+        return;
+      }
+      showUpgradeOverlay('업그레이드 완료! 앱을 다시 시작합니다',
+        'v' + (j.version || '') + ' 로 바꿨습니다. 창이 닫혔다가 새 버전으로 다시 열립니다.');
+      quitting = true;  // 재시작 준비 — 연결 끊김 배너는 띄우지 않는다
+    });
+  }
+
+  // ---------- 로그인 표시 ----------
+  function renderLogin(login) {
+    var st = login.state || 'unknown';
+    var chip = $('btnLogin');
+    var txt = $('btnLoginText');
+    chip.className = 'chip';
+    if (st === 'logged_in') {
+      chip.classList.add('ok');
+      txt.textContent = '로그인됨 · X 로그인 확인';
+    } else if (st === 'logging_in') {
+      chip.classList.add('warn');
+      txt.textContent = '로그인 창 열림 · 로그인 중...';
+    } else if (st === 'logged_out') {
+      chip.classList.add('bad');
+      txt.textContent = 'X 로그인 필요';
+    } else {
+      txt.textContent = '로그인 확인 중...';
+    }
+    var banner = $('loginBanner');
+    var btitle = $('loginBannerTitle');
+    var bdesc = $('loginBannerDesc');
+    var bbtn = $('btnLoginBanner');
+    if (st === 'logged_out') {
+      banner.classList.remove('hidden');
+      banner.classList.add('warn');
+      banner.classList.remove('ok');
+      btitle.textContent = 'X 로그인이 필요합니다.';
+      bdesc.textContent = (login.message || '') + ' 처음 한 번만 로그인하면 기억됩니다. [X 로그인 창 열기]를 누르고 열린 창에서 로그인하세요.';
+      bbtn.classList.remove('hidden');
+      bbtn.disabled = false;
+      bbtn.textContent = 'X 로그인 창 열기';
+    } else if (st === 'logging_in') {
+      banner.classList.remove('hidden');
+      banner.classList.add('warn');
+      btitle.textContent = '로그인 창에서 X에 로그인해 주세요.';
+      bdesc.textContent = '로그인이 끝나면 자동으로 감지되어 "로그인됨"으로 바뀝니다. 이 창은 그대로 두세요.';
+      bbtn.disabled = true;
+      bbtn.textContent = '로그인 확인 중...';
+    } else {
+      banner.classList.add('hidden');
+    }
+  }
+
+  // ---------- 검색 표시 ----------
+  function renderSearch(search) {
+    var running = !!search.running;
+    var prog = $('searchProgress');
+    var btn = $('btnSearch');
+    if (running) {
+      prog.classList.remove('hidden');
+      $('searchProgressText').textContent = search.progress || ('\'' + (search.keyword || '') + '\' 동영상을 찾는 중...');
+      btn.disabled = true;
+      btn.textContent = '검색 중...';
+    } else {
+      prog.classList.add('hidden');
+      btn.disabled = false;
+      btn.textContent = '🔍 검색';
+    }
+    var errBox = $('searchError');
+    if (!running && search.error) {
+      $('searchErrorText').textContent = search.error;
+      errBox.classList.remove('hidden');
+    } else {
+      errBox.classList.add('hidden');
+    }
+  }
+
+  // ---------- 카드 ----------
+  function badgeFor(it) {
+    var dl = it.dl || {};
+    if (dl.state === 'running') return { cls: 'b-run', text: '다운로드 중 ' + Math.round(Number(dl.pct || 0)) + '%' };
+    if (dl.state === 'queued') return { cls: 'b-queue', text: '다운로드 대기' };
+    if (dl.state === 'done') return { cls: 'b-done', text: '저장 완료' };
+    if (dl.state === 'exists' || it.saved) return { cls: 'b-saved', text: '이미 저장됨' };
+    if (dl.state === 'failed') return { cls: 'b-fail', text: '실패' };
+    return { cls: 'b-idle', text: '대기' };
+  }
+
+  function cardHtml(it, idx) {
+    var poster = (it.poster && /^https:\/\/pbs\.twimg\.com\//.test(it.poster)) ? it.poster : '';
+    var avatar = (it.avatar && /^https:\/\/pbs\.twimg\.com\//.test(it.avatar)) ? it.avatar : '';
+    var nm = (it.name || it.user || '?').trim();
+    var initial = esc(nm.slice(0, 1).toUpperCase());
+    var b = badgeFor(it);
+    return '' +
+      '<article class="card" data-id="' + esc(it.id) + '" data-idx="' + idx + '">' +
+        '<div class="thumb" data-act="preview" title="눌러서 미리보기">' +
+          (poster ? '<img class="thumb-img" src="' + esc(poster) + '" alt="" loading="lazy">' : '') +
+          '<div class="thumb-fallback"><span>🎬</span></div>' +
+          '<div class="thumb-play">▶</div>' +
+          '<span class="badge ' + b.cls + '" data-role="badge">' + esc(b.text) + '</span>' +
+        '</div>' +
+        '<div class="card-body">' +
+          '<div class="author">' +
+            '<div class="avatar">' + (avatar ? '<img src="' + esc(avatar) + '" alt="">' : '') + '<span>' + initial + '</span></div>' +
+            '<div class="names">' +
+              '<div class="name" title="' + esc(nm) + '">' + esc(nm) + '</div>' +
+              '<div class="handle">@' + esc(it.user || '') + '</div>' +
+            '</div>' +
+            '<div class="when">' + esc(fmtWhen(it.when)) + '</div>' +
+          '</div>' +
+          '<div class="text">' + esc(it.text || '(본문 없음)') + '</div>' +
+          '<div class="card-foot">' +
+            '<label class="check"><input type="checkbox" data-id="' + esc(it.id) + '"' + (selected[it.id] ? ' checked' : '') + '><span>선택</span></label>' +
+            '<div class="card-btns">' +
+              '<button class="btn ghost small" data-act="preview">🔍 미리보기</button>' +
+              '<button class="btn primary small" data-act="download">⬇ 다운로드</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="card-progress hidden">' +
+            '<div class="bar"><div class="fill"></div></div><span class="pct">0%</span>' +
+          '</div>' +
+        '</div>' +
+      '</article>';
+  }
+
+  function syncItems(s) {
+    var items = s.items || [];
+    var kw = s.keyword || (s.search && s.search.keyword) || '';
+    var ids = items.map(function (it) { return it.id; }).join(',');
+    var sig = kw + '|' + ids;
+    var grid = $('grid');
+
+    if (sig !== itemSig) {
+      itemSig = sig;
+      selected = {};
+      selectedCount = 0;
+      if (items.length) {
+        var parts = [];
+        for (var i = 0; i < items.length; i++) parts.push(cardHtml(items[i], i));
+        grid.innerHTML = parts.join('');
+      } else {
+        grid.innerHTML = '';
+      }
+    }
+    updateCards(items);
+    updateResultBar(s);
+    updateEmptyState(s);
+  }
+
+  function updateCards(items) {
+    var grid = $('grid');
+    var cards = grid.querySelectorAll('.card');
+    var byId = {};
+    for (var i = 0; i < items.length; i++) byId[items[i].id] = items[i];
+    for (var c = 0; c < cards.length; c++) {
+      var card = cards[c];
+      var it = byId[card.getAttribute('data-id')];
+      if (!it) continue;
+      var dl = it.dl || {};
+      var badge = card.querySelector('[data-role="badge"]');
+      var b = badgeFor(it);
+      if (badge.className !== 'badge ' + b.cls) badge.className = 'badge ' + b.cls;
+      if (badge.textContent !== b.text) badge.textContent = b.text;
+
+      var btn = card.querySelector('[data-act="download"]');
+      var busy = (dl.state === 'queued' || dl.state === 'running');
+      var finished = (dl.state === 'done' || dl.state === 'exists');
+      var disable = busy || finished || it.saved === true;
+      var label;
+      if (dl.state === 'queued') label = '대기 중…';
+      else if (dl.state === 'running') label = '받는 중…';
+      else if (finished) label = '저장 완료';
+      else if (dl.state === 'failed') label = '↻ 다시 시도';
+      else if (it.saved) label = '저장됨';
+      else label = '⬇ 다운로드';
+      btn.disabled = disable;
+      if (btn.textContent !== label) btn.textContent = label;
+      btn.title = (dl.state === 'failed' && dl.msg) ? dl.msg : '';
+
+      var prog = card.querySelector('.card-progress');
+      if (dl.state === 'running') {
+        prog.classList.remove('hidden');
+        var pct = Math.max(0, Math.min(100, Number(dl.pct || 0)));
+        prog.querySelector('.fill').style.width = pct + '%';
+        prog.querySelector('.pct').textContent = Math.round(pct) + '%';
+      } else if (dl.state === 'queued') {
+        prog.classList.remove('hidden');
+        prog.querySelector('.fill').style.width = '3%';
+        prog.querySelector('.pct').textContent = '대기';
+      } else {
+        prog.classList.add('hidden');
+      }
+
+      var cb = card.querySelector('input[type="checkbox"]');
+      var want = !!selected[it.id];
+      if (cb && cb.checked !== want) cb.checked = want;
+    }
+  }
+
+  function updateResultBar(s) {
+    var items = s.items || [];
+    var bar = $('resultBar');
+    if (!items.length) {
+      bar.classList.add('hidden');
+      return;
+    }
+    bar.classList.remove('hidden');
+    $('resultCount').textContent = String(items.length);
+    $('resultKeyword').textContent = '\'' + (s.keyword || '') + '\'';
+    $('btnDownload').disabled = selectedCount === 0;
+    $('btnDownload').textContent = '⬇ 선택한 영상 다운로드 (' + selectedCount + '개)';
+    $('btnSchedule').disabled = selectedCount === 0;
+    $('btnSchedule').textContent = '🕒 다운로드 예약 (' + selectedCount + '개)';
+  }
+
+  function updateEmptyState(s) {
+    var items = s.items || [];
+    var running = !!(s.search && s.search.running);
+    var empty = $('emptyState');
+    if (items.length || running) {
+      empty.classList.add('hidden');
+      return;
+    }
+    empty.classList.remove('hidden');
+    var search = s.search || {};
+    if (search.done && !search.error) {
+      empty.innerHTML = '<div class="big-emoji">🔎</div><b>동영상을 찾지 못했습니다</b><span>다른 검색어로 다시 검색해 보세요.<br>X 가 검색을 막았다면 잠시 뒤 다시 시도해 주세요.</span>';
+    } else if (search.error) {
+      empty.classList.add('hidden');
+    } else if (!empty.getAttribute('data-default')) {
+      empty.setAttribute('data-default', '1');
+    }
+  }
+
+  function updateDownloadBanner(s) {
+    var items = s.items || [];
+    var banner = $('dlBanner');
+    var total = 0, done = 0, failed = 0, running = 0, pctSum = 0;
+    for (var i = 0; i < items.length; i++) {
+      var dl = items[i].dl;
+      if (!dl || !dl.state) continue;
+      total++;
+      if (dl.state === 'done' || dl.state === 'exists') done++;
+      else if (dl.state === 'failed') failed++;
+      else if (dl.state === 'running') { running++; pctSum += Number(dl.pct || 0); }
+      else if (dl.state === 'queued') { running++; }
+    }
+    if (!total) {
+      banner.classList.add('hidden');
+      return;
+    }
+    banner.classList.remove('hidden');
+    var active = total - done - failed;
+    if (active > 0) {
+      $('dlBannerText').textContent = '다운로드 중... (' + (done + failed) + '/' + total + ' 완료)';
+      var pct = total ? ((done + failed + pctSum / 100) / total) * 100 : 0;
+      $('dlBannerFill').style.width = Math.max(2, Math.min(100, pct)) + '%';
+    } else {
+      var msg = '다운로드 끝: ' + done + '개 저장됨';
+      if (failed) msg += ' · ' + failed + '개 실패';
+      $('dlBannerText').textContent = msg + ' — \'' + (s.keyword || '') + '\'';
+      $('dlBannerFill').style.width = '100%';
+    }
+    $('btnOpenLast').classList.toggle('hidden', active > 0);
+  }
+
+  // ---------- 예약 대기열 패널 ----------
+  function schedSigOf(list) {
+    return list.map(function (a) {
+      return a.id + ':' + a.status + ':' + a.done + ':' + a.failed + ':' + Math.round(a.run_at);
+    }).join('|');
+  }
+
+  function schedRowHtml(s) {
+    var st = s.status;
+    var cls = st === 'pending' ? 'b-queue' : st === 'running' ? 'b-run' : st === 'done' ? 'b-done' : 'b-fail';
+    var stxt;
+    if (st === 'pending') stxt = '예약 대기 중';
+    else if (st === 'running') stxt = '실행 중 ' + s.done + '/' + s.total;
+    else if (st === 'done') stxt = '완료 ' + s.done + '/' + s.total + (s.failed ? ' · 실패 ' + s.failed : '');
+    else stxt = '실패 ' + s.failed + '/' + s.total;
+    var icon = st === 'pending' ? '🕒' : st === 'running' ? '⏳' : st === 'done' ? '✅' : '⚠️';
+    var cd = '';
+    if (st === 'pending') {
+      cd = '<span class="sched-cd" data-run-at="' + s.run_at + '">남은 시간 ' + fmtCountdown(s.run_at * 1000 - Date.now()) + '</span>';
+    } else if (st === 'running') {
+      cd = '<span class="sched-cd">다운로드 중...</span>';
+    }
+    var names = (s.items || []).slice(0, 3).map(function (i) { return i.name || ('@' + i.user); }).join(', ');
+    if ((s.items || []).length > 3) names += ' 외 ' + ((s.items || []).length - 3) + '개';
+    var actions = '';
+    if (st === 'pending') {
+      actions = '<button class="btn ghost small" data-act="run-now">▶ 지금 바로 받기</button>' +
+                '<button class="btn ghost small danger" data-act="cancel">✕ 예약 취소</button>';
+    } else if (st === 'running') {
+      actions = '<button class="btn ghost small" disabled>실행 중…</button>';
+    } else if (st === 'done') {
+      actions = '<button class="btn ghost small" data-act="open-folder">📂 폴더 열기</button>';
+    }
+    return '' +
+      '<div class="sched-row st-' + esc(st) + '" data-id="' + esc(s.id) + '" data-keyword="' + esc(s.keyword) + '">' +
+        '<div class="sched-icon">' + icon + '</div>' +
+        '<div class="sched-main">' +
+          '<div class="sched-line1"><b>' + esc(fmtSchedTime(s.run_at)) + '</b> ' + cd + '</div>' +
+          '<div class="sched-line2">\'' + esc(s.keyword) + '\' 영상 ' + s.total + '개 <span class="muted">· ' + esc(names) + '</span></div>' +
+        '</div>' +
+        '<div class="sched-status"><span class="badge ' + cls + '">' + esc(stxt) + '</span></div>' +
+        '<div class="sched-actions">' + actions + '</div>' +
+      '</div>';
+  }
+
+  function renderSchedules(list) {
+    var panel = $('schedulePanel');
+    if (!list.length) {
+      panel.classList.add('hidden');
+      $('scheduleList').innerHTML = '';
+      schedSig = '';
+      return;
+    }
+    panel.classList.remove('hidden');
+    var order = { running: 0, pending: 1, done: 2, failed: 3 };
+    var arr = list.slice().sort(function (a, b) {
+      var d = (order[a.status] || 9) - (order[b.status] || 9);
+      if (d) return d;
+      if (a.status === 'pending') return a.run_at - b.run_at;
+      return (b.finished_at || 0) - (a.finished_at || 0);
+    });
+    // 끝난 예약은 최근 5건만 보여 준다
+    var shown = [], finished = 0;
+    for (var ai = 0; ai < arr.length; ai++) {
+      if (arr[ai].status === 'done' || arr[ai].status === 'failed') {
+        finished++;
+        if (finished > 5) continue;
+      }
+      shown.push(arr[ai]);
+    }
+    arr = shown;
+    var sig = schedSigOf(arr);
+    if (sig !== schedSig) {
+      schedSig = sig;
+      var parts = [];
+      for (var i = 0; i < arr.length; i++) parts.push(schedRowHtml(arr[i]));
+      $('scheduleList').innerHTML = parts.join('');
+    }
+    var activeCount = 0;
+    for (var k = 0; k < arr.length; k++) {
+      if (arr[k].status === 'pending' || arr[k].status === 'running') activeCount++;
+    }
+    $('schedSummary').textContent = activeCount ? ('대기·진행 ' + activeCount + '건 · 전체 ' + arr.length + '건') : ('완료된 예약 ' + arr.length + '건');
+    tickCountdowns();
+  }
+
+  function tickCountdowns() {
+    var nodes = document.querySelectorAll('.sched-cd[data-run-at]');
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
+      var runAt = parseFloat(el.getAttribute('data-run-at')) * 1000;
+      var left = runAt - Date.now();
+      el.textContent = left <= 0 ? '곧 시작...' : ('남은 시간 ' + fmtCountdown(left));
+    }
+  }
+  setInterval(tickCountdowns, 500);
+
+  // ---------- 검색 동작 ----------
+  function currentMode() {
+    var v = $('mode') ? $('mode').value : 'combo';
+    return v || 'combo';
+  }
+
+  function startSearch() {
+    var q = $('q').value.trim();
+    var mode = currentMode();
+    if (!q && mode !== 'foryou') {
+      toast('검색어를 입력해 주세요.', 'err');
+      $('q').focus();
+      return;
+    }
+    var scrolls = parseInt($('scrolls').value, 10) || 10;
+    $('btnSearch').disabled = true;
+    $('btnSearch').textContent = '검색 중...';
+    postJSON('/api/search', { keyword: q, scrolls: scrolls, mode: mode }).then(function (j) {
+      if (!j.ok) {
+        toast(j.error || '검색을 시작하지 못했습니다.', 'err');
+        $('btnSearch').disabled = false;
+        $('btnSearch').textContent = '🔍 검색';
+      }
+      poll();
+    });
+  }
+
+  // ---------- X 글 주소 직접 추가 ----------
+  function openLinkModal() {
+    var kw = (S && S.keyword) ? S.keyword : '';
+    $('lkKeyword').value = kw;
+    $('lkText').value = '';
+    $('lkError').classList.add('hidden');
+    $('lkSubmit').disabled = false;
+    $('linkModal').classList.remove('hidden');
+    setTimeout(function () { $('lkText').focus(); }, 30);
+  }
+
+  function closeLinkModal() {
+    $('linkModal').classList.add('hidden');
+  }
+
+  function submitLinks() {
+    var text = $('lkText').value.trim();
+    var err = $('lkError');
+    if (!text) {
+      err.textContent = 'X 글 주소를 붙여넣어 주세요.';
+      err.classList.remove('hidden');
+      return;
+    }
+    $('lkSubmit').disabled = true;
+    postJSON('/api/add-links', { links: text, keyword: $('lkKeyword').value.trim() }).then(function (j) {
+      $('lkSubmit').disabled = false;
+      if (!j.ok) {
+        err.textContent = j.error || '주소를 추가하지 못했습니다.';
+        err.classList.remove('hidden');
+        return;
+      }
+      closeLinkModal();
+      toast(j.message || '목록에 추가했습니다.', 'ok');
+      itemSig = '';
+      poll();
+    });
+  }
+
+  function startDownload(ids) {
+    if (!ids || !ids.length) return;
+    postJSON('/api/download', { ids: ids }).then(function (j) {
+      if (!j.ok) toast(j.error || '다운로드를 시작하지 못했습니다.', 'err');
+      else if (ids.length > 1) toast(j.message || (ids.length + '개 다운로드를 시작합니다.'), 'info');
+      poll();
+    });
+  }
+
+  // ---------- 미리보기 모달 ----------
+  function openPreview(id) {
+    if (!S) return;
+    var items = S.items || [];
+    var it = null;
+    for (var i = 0; i < items.length; i++) {
+      if (items[i].id === id) { it = items[i]; break; }
+    }
+    if (!it) return;
+    previewItem = it;
+    var token = ++previewToken;
+    var modal = $('previewModal');
+    modal.classList.remove('hidden');
+    $('pvTitle').textContent = (it.name || it.user) + '  @' + it.user + (it.when ? '  ·  ' + fmtWhen(it.when) : '');
+    $('pvText').textContent = it.text || '';
+    $('pvLink').href = it.url || '#';
+
+    var video = $('pvVideo');
+    try { video.pause(); } catch (e) {}
+    video.removeAttribute('src');
+    video.dataset.stream = '';
+    video.dataset.usedStream = '';
+    if (it.poster) video.setAttribute('poster', it.poster);
+    else video.removeAttribute('poster');
+    try { video.load(); } catch (e) {}
+
+    $('pvError').classList.add('hidden');
+    $('pvLoading').classList.remove('hidden');
+    $('pvLoadingText').textContent = '영상 주소를 가져오는 중...';
+
+    video.onloadeddata = function () {
+      if (token === previewToken) $('pvLoading').classList.add('hidden');
+    };
+    video.onerror = function () {
+      if (token !== previewToken) return;
+      if (video.dataset.stream && !video.dataset.usedStream) {
+        video.dataset.usedStream = '1';
+        video.src = video.dataset.stream;
+        try { video.load(); } catch (e) {}
+        var p = video.play();
+        if (p && p.catch) p.catch(function () {});
+        return;
+      }
+      showPreviewError('영상을 재생하지 못했습니다. 바로 다운로드해 보세요.');
+    };
+
+    fetch('/api/preview?url=' + encodeURIComponent(it.url), { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (token !== previewToken) return;
+        if (!j.ok) throw new Error(j.error || '미리보기를 가져오지 못했습니다.');
+        $('pvLoadingText').textContent = '영상 불러오는 중...';
+        video.dataset.stream = j.stream_url || '';
+        video.src = j.video_url;
+        try { video.load(); } catch (e) {}
+        var p = video.play();
+        if (p && p.catch) p.catch(function () {});
+      })
+      .catch(function (e) {
+        if (token !== previewToken) return;
+        showPreviewError((e && e.message) ? e.message : '미리보기를 가져오지 못했습니다.');
+      });
+
+    updatePreviewModalState(S);
+  }
+
+  function showPreviewError(msg) {
+    $('pvLoading').classList.add('hidden');
+    var el = $('pvError');
+    el.innerHTML = '<div class="big-emoji">⚠️</div><div>' + esc(msg) + '</div>';
+    el.classList.remove('hidden');
+  }
+
+  function closePreview() {
+    previewToken++;
+    previewItem = null;
+    var video = $('pvVideo');
+    try { video.pause(); } catch (e) {}
+    video.onloadeddata = null;
+    video.onerror = null;
+    video.removeAttribute('src');
+    try { video.load(); } catch (e) {}
+    $('previewModal').classList.add('hidden');
+  }
+
+  function updatePreviewModalState(s) {
+    if (!previewItem) return;
+    var it = null;
+    var items = (s && s.items) || [];
+    for (var i = 0; i < items.length; i++) {
+      if (items[i].id === previewItem.id) { it = items[i]; break; }
+    }
+    if (!it) return;
+    previewItem = it;
+    var dl = it.dl || {};
+    var st = $('pvDlStatus');
+    var btn = $('pvDownload');
+    st.className = 'pv-status';
+    if (dl.state === 'queued') {
+      st.textContent = '다운로드 대기 중...';
+      btn.disabled = true; btn.textContent = '대기 중...';
+    } else if (dl.state === 'running') {
+      st.textContent = '다운로드 중... ' + Math.round(Number(dl.pct || 0)) + '%';
+      btn.disabled = true; btn.textContent = '받는 중...';
+    } else if (dl.state === 'done' || dl.state === 'exists' || (it.saved && !dl.state)) {
+      st.textContent = '✓ 저장 완료 (downloads\\' + (s.keyword || '') + ')';
+      btn.disabled = true; btn.textContent = '저장 완료';
+    } else if (dl.state === 'failed') {
+      st.className = 'pv-status err';
+      st.textContent = '실패: ' + String(dl.msg || '').slice(0, 120);
+      btn.disabled = false; btn.textContent = '↻ 다시 시도';
+    } else {
+      st.textContent = '';
+      btn.disabled = false; btn.textContent = '⬇ 이 영상 다운로드';
+    }
+  }
+
+  // ---------- 예약 모달 ----------
+  function parseWhenInput(text) {
+    if (!text) return null;
+    var t = String(text).trim().replace(/[.\/]/g, '-').replace('T', ' ').replace(/\s+/g, ' ');
+    var m = t.match(/^(\d{4})-(\d{1,2})-(\d{1,2}) (\d{1,2}):(\d{2})$/);
+    if (m) {
+      var y = +m[1], mo = +m[2], d = +m[3], h = +m[4], mi = +m[5];
+      if (mo < 1 || mo > 12 || d < 1 || d > 31 || h > 23 || mi > 59) return null;
+      var dt = new Date(y, mo - 1, d, h, mi, 0, 0);
+      if (dt.getFullYear() !== y || dt.getMonth() !== mo - 1 || dt.getDate() !== d) return null;
+      return dt;
+    }
+    m = t.match(/^(\d{1,2}):(\d{2})$/);
+    if (m) {
+      var hh = +m[1], mm = +m[2];
+      if (hh > 23 || mm > 59) return null;
+      var now = new Date();
+      var dt2 = new Date(now.getFullYear(), now.getMonth(), now.getDate(), hh, mm, 0, 0);
+      if (dt2.getTime() <= now.getTime()) dt2 = new Date(dt2.getTime() + 86400000);
+      return dt2;
+    }
+    return null;
+  }
+
+  function openScheduleModal() {
+    if (selectedCount === 0) return;
+    schedIds = Object.keys(selected);
+    $('smCount').textContent = String(schedIds.length);
+    $('smKeyword').textContent = (S && S.keyword) ? S.keyword : '';
+    $('smTime').value = '';
+    $('smError').classList.add('hidden');
+    schedQuickActive = null;
+    var qs = document.querySelectorAll('.quick');
+    for (var i = 0; i < qs.length; i++) qs[i].classList.remove('active');
+    updateSchedPreview();
+    $('schedModal').classList.remove('hidden');
+    schedModalOpen = true;
+    setTimeout(function () { $('smTime').focus(); }, 30);
+  }
+
+  function closeScheduleModal() {
+    $('schedModal').classList.add('hidden');
+    schedModalOpen = false;
+    schedIds = null;
+  }
+
+  function updateSchedPreview(keepError) {
+    var input = $('smTime').value;
+    var pv = $('smPreview');
+    var err = $('smError');
+    if (!keepError) err.classList.add('hidden');
+    if (!input.trim()) {
+      pv.className = 'sm-preview muted';
+      pv.textContent = '시각을 입력하거나 위 간편 버튼을 누르세요.';
+      return null;
+    }
+    var d = parseWhenInput(input);
+    if (!d) {
+      pv.className = 'sm-preview muted';
+      pv.textContent = 'HH:MM (예: 14:30) 또는 YYYY-MM-DD HH:MM (예: 2026-12-19 09:00) 형식으로 입력해 주세요.';
+      return null;
+    }
+    pv.className = 'sm-preview';
+    var now = new Date();
+    if (d.getTime() <= now.getTime()) {
+      pv.innerHTML = '예약 시각: <b>' + esc(fmtDateTimeInput(d)) + '</b> — 이미 지난 시각입니다. 곧 바로 시작됩니다.';
+    } else {
+      pv.innerHTML = '예약 시각: <b>' + esc(fmtSchedTime(d.getTime() / 1000)) + '</b> · 남은 시간 ' + esc(fmtRemain(d.getTime() - now.getTime()));
+    }
+    return d;
+  }
+
+  function submitSchedule() {
+    if (!schedIds || !schedIds.length) return;
+    var d = parseWhenInput($('smTime').value);
+    var err = $('smError');
+    if (!d) {
+      err.textContent = '예약 시각을 올바르게 입력해 주세요. 예: 14:30 또는 2026-12-19 09:00';
+      err.classList.remove('hidden');
+      return;
+    }
+    if (d.getTime() <= Date.now() - 30000) {
+      err.textContent = '이미 지난 시각입니다. 지금 바로 받으려면 [선택한 영상 다운로드]를 눌러 주세요.';
+      err.classList.remove('hidden');
+      return;
+    }
+    var ids = schedIds.slice();
+    $('smSubmit').disabled = true;
+    postJSON('/api/schedules', { ids: ids, run_at: d.getTime() / 1000 }).then(function (j) {
+      $('smSubmit').disabled = false;
+      if (!j.ok) {
+        err.textContent = j.error || '예약을 등록하지 못했습니다.';
+        err.classList.remove('hidden');
+        return;
+      }
+      closeScheduleModal();
+      toast('다운로드 예약을 등록했습니다: ' + fmtSchedTime(d.getTime() / 1000) + ' · 영상 ' + ids.length + '개', 'ok');
+      schedSig = '';
+      poll();
+    });
+  }
+
+  function setQuick(min) {
+    var qs = document.querySelectorAll('.quick');
+    for (var i = 0; i < qs.length; i++) {
+      qs[i].classList.toggle('active', parseInt(qs[i].getAttribute('data-min'), 10) === min);
+    }
+    if (min === 0) {
+      $('smTime').value = '';
+      updateSchedPreview();
+      $('smTime').focus();
+      return;
+    }
+    var d = new Date(Date.now() + min * 60000);
+    $('smTime').value = fmtDateTimeInput(d);
+    updateSchedPreview();
+  }
+
+  // ---------- 이벤트 연결 ----------
+  $('btnSearch').addEventListener('click', startSearch);
+  $('q').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && !e.isComposing) {
+      e.preventDefault();
+      startSearch();
+    }
+  });
+  $('mode').addEventListener('change', function () {
+    var m = this.value;
+    $('q').placeholder = (m === 'foryou')
+      ? '추천 피드 — 검색어 없이도 됩니다 (폴더 이름으로 쓸 이름을 적어도 됩니다)'
+      : '찾고 싶은 영상 검색어 (예: 고양이)';
+  });
+
+  $('btnUpdate').addEventListener('click', function () {
+    var u = (S && S.update) || {};
+    if (u.state === 'available' && u.has_update) { applyUpgrade(); return; }
+    toast('새 버전을 확인하는 중...', 'info');
+    postJSON('/api/update/check', {}).then(function (j) {
+      var r = (j && j.result) || {};
+      if (r.ok && r.has_update) {
+        toast('새 버전 v' + r.latest + '이 있습니다. 위 파란 배너의 [지금 업그레이드]를 눌러 주세요.', 'ok');
+      } else if (r.ok) {
+        toast('이미 최신 버전입니다. (v' + (r.current || '') + ')', 'info');
+      } else {
+        var uu = (j && j.update) || {};
+        toast(uu.message || r.message || '업데이트를 확인하지 못했습니다.', 'err');
+      }
+      poll();
+    });
+  });
+  $('btnUpgrade').addEventListener('click', applyUpgrade);
+  $('btnAddLinks').addEventListener('click', openLinkModal);
+  $('lkClose').addEventListener('click', closeLinkModal);
+  $('linkModal').addEventListener('click', function (e) {
+    if (e.target === this) closeLinkModal();
+  });
+  $('lkSubmit').addEventListener('click', submitLinks);
+  $('lkText').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
+      e.preventDefault();
+      submitLinks();
+    }
+  });
+
+  $('btnLogin').addEventListener('click', function () {
+    postJSON('/api/login', {}).then(function (j) {
+      toast(j.message || (j.ok ? '로그인 창을 열었습니다.' : '로그인 창을 열지 못했습니다.'), j.ok ? 'info' : 'err');
+      poll();
+    });
+  });
+  $('btnLoginBanner').addEventListener('click', function () {
+    if (this.disabled) return;
+    postJSON('/api/login', {}).then(function (j) {
+      toast(j.message || (j.ok ? '로그인 창을 열었습니다.' : '로그인 창을 열지 못했습니다.'), j.ok ? 'info' : 'err');
+      poll();
+    });
+  });
+
+  $('btnFolder').addEventListener('click', function () {
+    postJSON('/api/open-folder', {}).then(function (j) {
+      if (!j.ok) toast(j.message || '폴더를 열지 못했습니다.', 'err');
+    });
+  });
+  $('btnOpenLast').addEventListener('click', function () {
+    var kw = (S && S.keyword) || '';
+    postJSON('/api/open-folder', { sub: kw }).then(function (j) {
+      if (!j.ok) toast(j.message || '폴더를 열지 못했습니다.', 'err');
+    });
+  });
+  $('btnQuit').addEventListener('click', function () {
+    if (!window.confirm('X 영상 검색 프로그램을 종료할까요?\n(진행 중인 다운로드·예약은 멈춥니다)')) return;
+    quitting = true;
+    postJSON('/api/quit', {}).then(function () {
+      document.body.classList.add('bye');
+    });
+  });
+
+  $('btnSelectAll').addEventListener('click', function () {
+    if (!S) return;
+    var items = S.items || [];
+    selected = {};
+    selectedCount = 0;
+    for (var i = 0; i < items.length; i++) {
+      selected[items[i].id] = true;
+      selectedCount++;
+    }
+    syncItems(S);
+  });
+  $('btnSelectNone').addEventListener('click', function () {
+    selected = {};
+    selectedCount = 0;
+    if (S) syncItems(S);
+  });
+  $('btnDownload').addEventListener('click', function () {
+    if (selectedCount === 0) return;
+    startDownload(Object.keys(selected));
+  });
+  $('btnSchedule').addEventListener('click', function () {
+    if (selectedCount === 0) return;
+    openScheduleModal();
+  });
+
+  var gridEl = $('grid');
+  gridEl.addEventListener('click', function (e) {
+    var card = e.target.closest ? e.target.closest('.card') : null;
+    if (!card) return;
+    var id = card.getAttribute('data-id');
+    var actEl = e.target.closest('[data-act]');
+    if (!actEl) return;
+    var act = actEl.getAttribute('data-act');
+    if (act === 'preview') {
+      openPreview(id);
+    } else if (act === 'download') {
+      if (actEl.disabled) return;
+      actEl.disabled = true;
+      startDownload([id]);
+    }
+  });
+  gridEl.addEventListener('change', function (e) {
+    var cb = e.target;
+    if (!cb || cb.type !== 'checkbox') return;
+    var card = cb.closest('.card');
+    if (!card) return;
+    var id = card.getAttribute('data-id');
+    if (cb.checked) {
+      if (!selected[id]) { selected[id] = true; selectedCount++; }
+    } else {
+      if (selected[id]) { delete selected[id]; selectedCount--; }
+    }
+    if (S) updateResultBar(S);
+  });
+  // 깨진 썸네일·아바타 이미지는 숨긴다
+  gridEl.addEventListener('error', function (e) {
+    var t = e.target;
+    if (t && t.tagName === 'IMG') {
+      t.style.display = 'none';
+    }
+  }, true);
+
+  // 예약 대기열 버튼
+  $('scheduleList').addEventListener('click', function (e) {
+    var row = e.target.closest ? e.target.closest('.sched-row') : null;
+    if (!row) return;
+    var btn = e.target.closest('[data-act]');
+    if (!btn) return;
+    var act = btn.getAttribute('data-act');
+    var id = row.getAttribute('data-id');
+    var kw = row.getAttribute('data-keyword') || '';
+    if (act === 'run-now') {
+      btn.disabled = true;
+      postJSON('/api/schedules/run-now', { id: id }).then(function (j) {
+        toast(j.message || (j.ok ? '바로 시작합니다.' : '시작하지 못했습니다.'), j.ok ? 'info' : 'err');
+        schedSig = '';
+        poll();
+      });
+    } else if (act === 'cancel') {
+      postJSON('/api/schedules/cancel', { id: id }).then(function (j) {
+        toast(j.message || (j.ok ? '예약을 취소했습니다.' : '취소하지 못했습니다.'), j.ok ? 'info' : 'err');
+        schedSig = '';
+        poll();
+      });
+    } else if (act === 'open-folder') {
+      postJSON('/api/open-folder', { sub: kw }).then(function (j) {
+        if (!j.ok) toast(j.message || '폴더를 열지 못했습니다.', 'err');
+      });
+    }
+  });
+
+  // 미리보기 모달 이벤트
+  $('pvClose').addEventListener('click', closePreview);
+  $('previewModal').addEventListener('click', function (e) {
+    if (e.target === this) closePreview();
+  });
+  $('pvVideo').addEventListener('playing', function () {
+    $('pvLoading').classList.add('hidden');
+  });
+  $('pvDownload').addEventListener('click', function () {
+    if (!previewItem) return;
+    startDownload([previewItem.id]);
+  });
+
+  // 예약 모달 이벤트
+  $('smClose').addEventListener('click', closeScheduleModal);
+  $('schedModal').addEventListener('click', function (e) {
+    if (e.target === this) closeScheduleModal();
+  });
+  $('smTime').addEventListener('input', function () {
+    schedQuickActive = null;
+    var qs = document.querySelectorAll('.quick');
+    for (var i = 0; i < qs.length; i++) qs[i].classList.remove('active');
+    updateSchedPreview();
+  });
+  $('smTime').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && !e.isComposing) {
+      e.preventDefault();
+      submitSchedule();
+    }
+  });
+  $('smSubmit').addEventListener('click', submitSchedule);
+  var quickBtns = document.querySelectorAll('.quick');
+  for (var qi = 0; qi < quickBtns.length; qi++) {
+    quickBtns[qi].addEventListener('click', function () {
+      setQuick(parseInt(this.getAttribute('data-min'), 10));
+    });
+  }
+  setInterval(function () {
+    if (schedModalOpen) updateSchedPreview(true);
+  }, 1000);
+
+  // Esc 로 모달 닫기
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    if (!$('linkModal').classList.contains('hidden')) { closeLinkModal(); return; }
+    if (!$('schedModal').classList.contains('hidden')) { closeScheduleModal(); return; }
+    if (!$('previewModal').classList.contains('hidden')) closePreview();
+  });
+
+  // 시작
+  poll();
+})();
+</script>
+</body>
+</html>
