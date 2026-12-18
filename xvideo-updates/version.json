@@ -2,7 +2,7 @@
   "app": "xvideo",
   "version": "2.1.0",
   "released": "2026-12-18",
-  "notes": "v2.1 — 검색량 대폭 확대·검색 모드 4가지·X 글 주소 직접 추가·원클릭 업그레이드\n· 스크롤 단계마다 결과를 바로 모아 X 의 가상 스크롤로 위쪽 글이 사라져도 빠지지 않습니다.\n· 검색 모드: 통합 많이 찾기(기본) / 최신순 영상(비팔로우 포함) / 내 추천 피드 / 인기 동영상.\n· 스크롤 6·10(기본)·20·30회, 진행 줄에 현재까지 발견한 개수 표시.\n· X 글 주소를 붙여넣어 목록에 바로 추가(미리보기·다운로드·예약 가능).\n· 상단 [🔄 업데이트] 단추와 새 버전 배너 — 파일마다 SHA-256 검증 후 교체하고 스스로 다시 시작합니다.",
+  "notes": "v2.1 — 검색량 대폭 확대·검색 모드 4가지·X 글 주소 직접 추가·원클릭 업그레이드\n· 스크롤 단계마다 결과를 바로 모아 X 의 가상 스크롤로 위쪽 글이라도 빠지지 않습니다.\n· 검색 모드: 통합 많이 찾기(기본) / 최신순 영상(비팔로우 포함) / 내 추천 피드 / 인기 동영상.\n· 스크롤 6·10(기본)·20·30회, 진행 줄에 현재까지 발견한 개수 표시.\n· X 글 주소를 붙여넣어 목록에 바로 추가(미리보기·다운로드·예약 가능).\n· 상단 [🔄 업데이트] 단추와 새 버전 배너 — 파일마다 SHA-256 검증 후 교체하고 스스로 다시 시작합니다.",
   "files": [
     {
       "name": "xvideo.py",
@@ -13,8 +13,8 @@
     {
       "name": "ui.html",
       "url": "https://raw.githubusercontent.com/bgl730910-dotcom/bgl730910-dotcom.github.io/main/xvideo-updates/files/ui.html",
-      "sha256": "e6c410c68fc811d9161da711b68a896a3a1994a3dc050d804d7670ac0a03ad50",
-      "size": 71828
+      "sha256": "d7aa34a8af17190d16c3479fb44862500a7c7cab9a9a71385168722d4f0991af",
+      "size": 71822
     },
     {
       "name": "README_사용법.txt",
@@ -24,7 +24,7 @@
     }
   ],
   "zipUrl": "https://bgl730910-dotcom.github.io/xvideo-updates/X%EC%98%81%EC%83%81%EA%B2%80%EC%83%89_v2.1.zip",
-  "zipSha256": "bb4ec122d9a71126a278e5a87be2d39284fb057221685a93aec1db577e2adf79",
-  "zipSize": 51594,
+  "zipSha256": "3e17709dfa9d4cf63f1136e99c15dd79de23cd612a4f1f9308efee133cecd57a",
+  "zipSize": 51590,
   "mirrorUrl": "https://bgl730910-dotcom.github.io/xvideo-updates/version.json"
 }
