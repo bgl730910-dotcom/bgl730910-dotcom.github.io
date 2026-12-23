@@ -1,9 +1,9 @@
 {
- "versionCode": 5,
- "versionName": "0.2.4-test",
- "apkUrl": "https://bgl730910-dotcom.github.io/saju-updates/CheonmunsaSaju_v0.2.4-test.apk",
- "notes": "2026년 손님·현금 자리 충돌 및 인성 과다 실전 보정(버티며 다지는 해) + 숨은 2축 조율 강화 + 질문 탭 구어체 100+ 표현 확장('손님이 없어 힘든데 언제 풀릴지', '난 무속인인데' 등 바로 답변)",
- "sha256": "e8c4ba4b120bc7ff64d7bf3a104795622aa26167c30c0ea02941046b603c7f77",
- "sizeBytes": 1168785,
+ "versionCode": 6,
+ "versionName": "0.2.5-test",
+ "apkUrl": "https://bgl730910-dotcom.github.io/saju-updates/CheonmunsaSaju_v0.2.5-test.apk",
+ "notes": "문맥 감사 63건 전수 수리(한 해 결론 단일 통일·조사/문법 0건·지난 달/나이 문턱 반영·자식/건강/이사 질문 정합·관계 시간모름 안내 수정) + 극한 퍼징 70,000건(차트 50,000·질문 10,000·관계 10,000) 결함 0건 완료",
+ "sha256": "835ac978f3fb5eba49054fc736f4d02e0e5b50713b24e0be500535636f1a9357",
+ "sizeBytes": 1189265,
  "mirrorUrl": "https://bgl730910-dotcom.github.io/saju-updates/version.json"
 }
