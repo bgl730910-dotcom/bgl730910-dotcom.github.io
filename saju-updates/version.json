@@ -1,9 +1,9 @@
 {
- "versionCode": 3,
- "versionName": "0.2.2-test",
- "apkUrl": "https://bgl730910-dotcom.github.io/saju-updates/CheonmunsaSaju_v0.2.2-test.apk",
- "notes": "12달 월별 흐름·택일, 10년 승부처, 귀인/조심할 사람, 문서·부동산 복 추가 + 오프라인 '내 궁금증 바로 묻기'(하단 질문 탭) + 운을 볼 수 있는 해 1900~2150년 확장",
- "sha256": "ecdbc80263c7dc31f37e33d94c65f39d792959b442066e3b93b665a9722063ed",
- "sizeBytes": 1123336,
+ "versionCode": 4,
+ "versionName": "0.2.3-test",
+ "apkUrl": "https://bgl730910-dotcom.github.io/saju-updates/CheonmunsaSaju_v0.2.3-test.apk",
+ "notes": "업데이트 창 버튼 글자 안 보이던 문제 수정 + 언제쯤 풀릴까?·몸 약한 곳/시기·말년/노후·고집 브레이크 추가 + '이 사람, 내 편일까?'(부부 역할 분담·동업/지인 귀인 판별·가족 인연) + 달 수/이용 안내 문구 정리",
+ "sha256": "e028818655da12ff9809251ba491e1561faafaf9b1f7dfdd4f45d85fd53cc51f",
+ "sizeBytes": 1164689,
  "mirrorUrl": "https://bgl730910-dotcom.github.io/saju-updates/version.json"
 }
