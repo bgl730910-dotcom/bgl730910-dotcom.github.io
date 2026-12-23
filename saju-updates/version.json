@@ -1,9 +1,9 @@
 {
- "versionCode": 7,
- "versionName": "0.2.8-test",
- "apkUrl": "https://bgl730910-dotcom.github.io/saju-updates/DoljikguSaju_v0.2.8-test.apk",
- "notes": "돌직구 사주 리브랜딩(천문사 정통사주 → 돌직구 사주 · 제작 · 천문사) + 밤빛 흑요석·골드 기본 / 백자·옥색 1탭 전환 듀얼 테마 + 오프라인 명조 서체 내장 + v2d.6~v2d.8 뿌리 공식 개편(문장 되풀이 0·2027년 바로 보기·결혼 적기/D1↔언제 풀릴까/태약 가드 단일 출처·극한 퍼징 70,000건 결함 0건)",
- "sha256": "1dc3116fe53efe434b4c9a8471efd567e53fca69447697087b83d3fa36b40c2b",
- "sizeBytes": 1365639,
+ "versionCode": 8,
+ "versionName": "0.2.10-test",
+ "apkUrl": "https://bgl730910-dotcom.github.io/saju-updates/DoljikguSaju_v0.2.10-test.apk",
+ "notes": "돌직구 사주 v2d.9~v2d.10 — [+ 다른 사람] 버튼 결과 4화면 맨 위 · [입력칸 비우기] · 내 사주 중복 패널 4개 제거 · 성향 속 욕망·색정 · 이성 관계·인연 흐름 + 구성학 1~9 기질 이식(건강 부위·검진 시기, 성격·그릇 7항목, 돈 새는 구멍·일의 그릇, 집안/바깥 정합, 문서·집, 말년·노후, 결혼)",
+ "sha256": "3eee9134dbd5543588e48ddf202c69787722e92768069a2f7441ff3b710cc1ed",
+ "sizeBytes": 1398652,
  "mirrorUrl": "https://bgl730910-dotcom.github.io/saju-updates/version.json"
 }
