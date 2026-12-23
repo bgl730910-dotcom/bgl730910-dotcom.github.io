@@ -1,9 +1,9 @@
 {
- "versionCode": 2,
- "versionName": "0.2.1-test",
- "apkUrl": "https://bgl730910-dotcom.github.io/saju-updates/CheonmunsaSaju_v0.2.1-test.apk",
- "notes": "평생 핵심 풀이(5대 인생 해부: 결혼 시기·배우자 자리, 돈이 새는 구멍, 직장 vs 내 사업, 이용 주의·조심할 사람, 집안 vs 바깥 활동) 추가 및 희신 과다 오행 보정",
- "sha256": "7244dd34067c635b73133b938ae6035d3a43e3e9e43632b2a40a4f908c289785",
- "sizeBytes": 1061568,
+ "versionCode": 3,
+ "versionName": "0.2.2-test",
+ "apkUrl": "https://bgl730910-dotcom.github.io/saju-updates/CheonmunsaSaju_v0.2.2-test.apk",
+ "notes": "12달 월별 흐름·택일, 10년 승부처, 귀인/조심할 사람, 문서·부동산 복 추가 + 오프라인 '내 궁금증 바로 묻기'(하단 질문 탭) + 운을 볼 수 있는 해 1900~2150년 확장",
+ "sha256": "ecdbc80263c7dc31f37e33d94c65f39d792959b442066e3b93b665a9722063ed",
+ "sizeBytes": 1123336,
  "mirrorUrl": "https://bgl730910-dotcom.github.io/saju-updates/version.json"
 }
