@@ -1,8 +1,9 @@
 {
- "versionCode": 1,
- "versionName": "0.2.0-test",
- "apkUrl": "https://bgl730910-dotcom.github.io/saju-updates/CheonmunsaSaju_v0.2.0-test.apk",
- "notes": "천문사 정통사주 단독 테스트 v0.2.0 — 앱 안에서 자동으로 업데이트되는 첫 판입니다. 정통사주 v2c.1(뜻은 같고 표현이 엇갈리던 내 성격 카드 정리 · 올해 총운 상세 근거에 방향 결론 한 줄 · 지장간 한글 표기)을 담았습니다.",
- "sha256": "763aa9255e03b1c6a9c824850fa7c267d789374d356e0787251709dc04abc174",
+ "versionCode": 2,
+ "versionName": "0.2.1-test",
+ "apkUrl": "https://bgl730910-dotcom.github.io/saju-updates/CheonmunsaSaju_v0.2.1-test.apk",
+ "notes": "평생 핵심 풀이(5대 인생 해부: 결혼 시기·배우자 자리, 돈이 새는 구멍, 직장 vs 내 사업, 이용 주의·조심할 사람, 집안 vs 바깥 활동) 추가 및 희신 과다 오행 보정",
+ "sha256": "7244dd34067c635b73133b938ae6035d3a43e3e9e43632b2a40a4f908c289785",
+ "sizeBytes": 1061568,
  "mirrorUrl": "https://bgl730910-dotcom.github.io/saju-updates/version.json"
 }
