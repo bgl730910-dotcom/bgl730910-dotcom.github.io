@@ -1,9 +1,9 @@
 {
- "versionCode": 9,
- "versionName": "0.2.11-test",
- "apkUrl": "https://bgl730910-dotcom.github.io/saju-updates/DoljikguSaju_v0.2.11-test.apk",
- "notes": "돌직구 사주 v2d.11 — 하단 5탭(올해 운세·내 사주·영역별·달력·질문)·더보기→상단 ⚙ 설정 · 올해 운세 첫 화면 결론 히어로+5영역 한 줄 · 내 사주 4챕터 8모듈 · 영역별 D2~D6 5장 · 좋은 날 달력(손 없는 날·목적 칩·추천/피할 5일) · 질문 다방면(복합 질문·위기 신호 109/112/119) · 입력 한 줄 안내",
- "sha256": "3c4a885f82e7e59f0016c35202ef072d9865532c29f5faf3636b5589c5077586",
+ "versionCode": 10,
+ "versionName": "0.2.12-test",
+ "apkUrl": "https://bgl730910-dotcom.github.io/saju-updates/DoljikguSaju_v0.2.12-test.apk",
+ "notes": "돌직구 사주 v2d.12 — 새 5탭 재편(올해 운세·내 사주·이 사람?·달력·질문) · 설정은 상단 ⚙ · 올해 운세 안 '올해 5영역 자세히' D2~D6 접고 펴기(자세히▾/접기▴) · 옛 영역별 주소는 올해 운세로 이동 · 내 사주 한 줄 부제 · 이 사람? 3탭 승격(3모드 한 줄 설명)",
+ "sha256": "84aa779796dc4cf0b6db14f0005eba1833db1978cc5a00c0b894c66df43f3ffa",
  "sizeBytes": 1431669,
  "mirrorUrl": "https://bgl730910-dotcom.github.io/saju-updates/version.json"
 }
