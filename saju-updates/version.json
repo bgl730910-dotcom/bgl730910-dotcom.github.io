@@ -1,9 +1,9 @@
 {
- "versionCode": 13,
- "versionName": "0.2.17-test",
- "apkUrl": "https://bgl730910-dotcom.github.io/saju-updates/DoljikguSaju_v0.2.17-test.apk",
- "notes": "돌직구 사주 v2d.17 — v2d.16 극한 감사 전수 수리(미성년 보호 게이트 · 외도 질문 분기 · 가족 나이 역전 경고 · Enter 전송 · 괄호 뒤 조사 교정 josa_fix) + 연인·배우자 '이성 (남·여) / 동성 (남·남 · 여·여)' 선택 버튼 · 중립 문구 · 성소수자 질문",
- "sha256": "7e027165d1d39fb8a7b561afcd63e341d3a80a0fbe829ca4629858bd56ca24a2",
+ "versionCode": 14,
+ "versionName": "0.2.18-test",
+ "apkUrl": "https://bgl730910-dotcom.github.io/saju-updates/DoljikguSaju_v0.2.18-test.apk",
+ "notes": "돌직구 사주 v2d.18 — '이 사람?' 하위 선택 버튼(이성 (남·여) / 동성 (남·남 · 여·여), 부모님 / 자식 / 형제·친척)의 선택(눌림) 색을 위쪽 메인 모드 버튼과 같은 진한 대비로 통일 — 흑요석·골드: 샴페인 골드 면 + 먹색 글씨 · 백자·옥색: 딥 셀라돈 면 + 아이보리 글씨(대비 7.35:1 / 7.44:1)",
+ "sha256": "c97acff7a95ccde3db20657c4f51beb7cfd8d79109f8d1c8d4eeaeedb5b04941",
  "sizeBytes": 1489092,
  "mirrorUrl": "https://bgl730910-dotcom.github.io/saju-updates/version.json"
 }
