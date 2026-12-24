@@ -1,9 +1,9 @@
 {
- "versionCode": 12,
- "versionName": "0.2.16-test",
- "apkUrl": "https://bgl730910-dotcom.github.io/saju-updates/DoljikguSaju_v0.2.16-test.apk",
- "notes": "돌직구 사주 v2d.16 — v2d.15 포함: 상담 순서 재편(1탭 내 사주 원 성격 먼저 → 2탭 올해 운세, 맨 아래 '2탭 올해 운세 보러 가기 →') · v2d.16 이 사람? 밑바닥 전면 개편(구성학 5축 궁합 · 부부·연인 5등급 · 동업 4등급 · 가족 3갈래 부모님/자식/형제·친척 · 바람기 × 버팀 · 속궁합)",
- "sha256": "a5aaeea03ce9d91be35d81d37562cfda8aa774c73f51b3c13e52ad61c159d27f",
- "sizeBytes": 1472629,
+ "versionCode": 13,
+ "versionName": "0.2.17-test",
+ "apkUrl": "https://bgl730910-dotcom.github.io/saju-updates/DoljikguSaju_v0.2.17-test.apk",
+ "notes": "돌직구 사주 v2d.17 — v2d.16 극한 감사 전수 수리(미성년 보호 게이트 · 외도 질문 분기 · 가족 나이 역전 경고 · Enter 전송 · 괄호 뒤 조사 교정 josa_fix) + 연인·배우자 '이성 (남·여) / 동성 (남·남 · 여·여)' 선택 버튼 · 중립 문구 · 성소수자 질문",
+ "sha256": "7e027165d1d39fb8a7b561afcd63e341d3a80a0fbe829ca4629858bd56ca24a2",
+ "sizeBytes": 1489092,
  "mirrorUrl": "https://bgl730910-dotcom.github.io/saju-updates/version.json"
 }
