@@ -1,9 +1,9 @@
 {
- "versionCode": 8,
- "versionName": "0.2.10-test",
- "apkUrl": "https://bgl730910-dotcom.github.io/saju-updates/DoljikguSaju_v0.2.10-test.apk",
- "notes": "돌직구 사주 v2d.9~v2d.10 — [+ 다른 사람] 버튼 결과 4화면 맨 위 · [입력칸 비우기] · 내 사주 중복 패널 4개 제거 · 성향 속 욕망·색정 · 이성 관계·인연 흐름 + 구성학 1~9 기질 이식(건강 부위·검진 시기, 성격·그릇 7항목, 돈 새는 구멍·일의 그릇, 집안/바깥 정합, 문서·집, 말년·노후, 결혼)",
- "sha256": "3eee9134dbd5543588e48ddf202c69787722e92768069a2f7441ff3b710cc1ed",
- "sizeBytes": 1398652,
+ "versionCode": 9,
+ "versionName": "0.2.11-test",
+ "apkUrl": "https://bgl730910-dotcom.github.io/saju-updates/DoljikguSaju_v0.2.11-test.apk",
+ "notes": "돌직구 사주 v2d.11 — 하단 5탭(올해 운세·내 사주·영역별·달력·질문)·더보기→상단 ⚙ 설정 · 올해 운세 첫 화면 결론 히어로+5영역 한 줄 · 내 사주 4챕터 8모듈 · 영역별 D2~D6 5장 · 좋은 날 달력(손 없는 날·목적 칩·추천/피할 5일) · 질문 다방면(복합 질문·위기 신호 109/112/119) · 입력 한 줄 안내",
+ "sha256": "3c4a885f82e7e59f0016c35202ef072d9865532c29f5faf3636b5589c5077586",
+ "sizeBytes": 1431669,
  "mirrorUrl": "https://bgl730910-dotcom.github.io/saju-updates/version.json"
 }
