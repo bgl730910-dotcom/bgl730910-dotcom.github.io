@@ -1,9 +1,9 @@
 {
- "versionCode": 10,
- "versionName": "0.2.12-test",
- "apkUrl": "https://bgl730910-dotcom.github.io/saju-updates/DoljikguSaju_v0.2.12-test.apk",
- "notes": "돌직구 사주 v2d.12 — 새 5탭 재편(올해 운세·내 사주·이 사람?·달력·질문) · 설정은 상단 ⚙ · 올해 운세 안 '올해 5영역 자세히' D2~D6 접고 펴기(자세히▾/접기▴) · 옛 영역별 주소는 올해 운세로 이동 · 내 사주 한 줄 부제 · 이 사람? 3탭 승격(3모드 한 줄 설명)",
- "sha256": "84aa779796dc4cf0b6db14f0005eba1833db1978cc5a00c0b894c66df43f3ffa",
- "sizeBytes": 1431669,
+ "versionCode": 11,
+ "versionName": "0.2.14-test",
+ "apkUrl": "https://bgl730910-dotcom.github.io/saju-updates/DoljikguSaju_v0.2.14-test.apk",
+ "notes": "돌직구 사주 v2d.14 — v2d.13 포함: 이 사람? [+ 다른 사람] 제거·기준(나) 줄·상대방 정보 입력·둥근 ⚙ · v2d.14 P0 10건 수리: 결혼 적기 개인 계산 창 · 2027년 화면 문맥('올해' 0) · 질문 엔진 반대 답·한 글자·3단 안내 수리 · 실기기 1.6× 큰 글씨 레이아웃 · 65세 이상 문구·달력-요약 D6 안내",
+ "sha256": "59d06b48d37edc8feb053da98a4ddd8a9f24fe0bad17cafec099f16b3c48d98a",
+ "sizeBytes": 1456245,
  "mirrorUrl": "https://bgl730910-dotcom.github.io/saju-updates/version.json"
 }
