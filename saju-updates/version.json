@@ -1,9 +1,9 @@
 {
- "versionCode": 11,
- "versionName": "0.2.14-test",
- "apkUrl": "https://bgl730910-dotcom.github.io/saju-updates/DoljikguSaju_v0.2.14-test.apk",
- "notes": "돌직구 사주 v2d.14 — v2d.13 포함: 이 사람? [+ 다른 사람] 제거·기준(나) 줄·상대방 정보 입력·둥근 ⚙ · v2d.14 P0 10건 수리: 결혼 적기 개인 계산 창 · 2027년 화면 문맥('올해' 0) · 질문 엔진 반대 답·한 글자·3단 안내 수리 · 실기기 1.6× 큰 글씨 레이아웃 · 65세 이상 문구·달력-요약 D6 안내",
- "sha256": "59d06b48d37edc8feb053da98a4ddd8a9f24fe0bad17cafec099f16b3c48d98a",
- "sizeBytes": 1456245,
+ "versionCode": 12,
+ "versionName": "0.2.16-test",
+ "apkUrl": "https://bgl730910-dotcom.github.io/saju-updates/DoljikguSaju_v0.2.16-test.apk",
+ "notes": "돌직구 사주 v2d.16 — v2d.15 포함: 상담 순서 재편(1탭 내 사주 원 성격 먼저 → 2탭 올해 운세, 맨 아래 '2탭 올해 운세 보러 가기 →') · v2d.16 이 사람? 밑바닥 전면 개편(구성학 5축 궁합 · 부부·연인 5등급 · 동업 4등급 · 가족 3갈래 부모님/자식/형제·친척 · 바람기 × 버팀 · 속궁합)",
+ "sha256": "a5aaeea03ce9d91be35d81d37562cfda8aa774c73f51b3c13e52ad61c159d27f",
+ "sizeBytes": 1472629,
  "mirrorUrl": "https://bgl730910-dotcom.github.io/saju-updates/version.json"
 }
