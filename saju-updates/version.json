@@ -1,9 +1,9 @@
 {
- "versionCode": 17,
- "versionName": "0.2.21-test",
- "apkUrl": "https://bgl730910-dotcom.github.io/saju-updates/DoljikguSaju_v0.2.21-test.apk",
- "notes": "돌직구 사주 v2d.21 — v2d.20 전수 감사(479문 × 6명 = 2,874답) 일괄 수리: 자해·자살·폭력·성폭력·스토킹 안전 카드(109·112·1366·117·119), '차 팔까' 매도 전용 답(살까와 분리), 65세+ 이직 모순 제거, 미성년 결혼 차단, 성별 비교(same_love), 시기 파서·복합 3주제(① ② ③)·부정/역방향 질문 분기, 현대어 21문 사전, '반은입니다'→'반입니다', 달력 간지 미노출, 과거형 시제 정합",
- "sha256": "5b7ad11b490406b94e4fbca323c2691776b214b8201fdafa2960d415b2ffb374",
- "sizeBytes": 1525956,
+ "versionCode": 18,
+ "versionName": "0.2.24-test",
+ "apkUrl": "https://bgl730910-dotcom.github.io/saju-updates/DoljikguSaju_v0.2.24-test.apk",
+ "notes": "돌직구 사주 v2d.24 — 현실 대처법 플레이북(4단 고정 문법·기관 연락처 tel:)·관계 위험 신호 체크리스트 14항목·[체크 지우기] · 1·2차 극한 감사 CRITICAL 10·HIGH 13 전수 수리: 가정폭력·스토킹·성매매 강요·노인학대·명의도용·경제 통제 카드, '죽고시퍼요' 안전 카드(시험 0), '남편이 때림' abuse_dv leave, '선생님 남편이 때려요' 117 0, '애인이 때려요' 배우자 0, 동성 exit 이혼 0, 위치추적기 통제 전용, 동업 횡령 우선순위 · v2d.24a 회귀 수리(미성년 연인 성인 카드 0·'공황장애가' 보호자 카드 오탐 0)",
+ "sha256": "cfd73794029787a90fedf7ef123adbb8fe0dbf1934591c99a8b116b4b52f59cb",
+ "sizeBytes": 1579473,
  "mirrorUrl": "https://bgl730910-dotcom.github.io/saju-updates/version.json"
 }
