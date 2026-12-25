@@ -1,9 +1,9 @@
 {
- "versionCode": 18,
- "versionName": "0.2.24-test",
- "apkUrl": "https://bgl730910-dotcom.github.io/saju-updates/DoljikguSaju_v0.2.24-test.apk",
- "notes": "돌직구 사주 v2d.24 — 현실 대처법 플레이북(4단 고정 문법·기관 연락처 tel:)·관계 위험 신호 체크리스트 14항목·[체크 지우기] · 1·2차 극한 감사 CRITICAL 10·HIGH 13 전수 수리: 가정폭력·스토킹·성매매 강요·노인학대·명의도용·경제 통제 카드, '죽고시퍼요' 안전 카드(시험 0), '남편이 때림' abuse_dv leave, '선생님 남편이 때려요' 117 0, '애인이 때려요' 배우자 0, 동성 exit 이혼 0, 위치추적기 통제 전용, 동업 횡령 우선순위 · v2d.24a 회귀 수리(미성년 연인 성인 카드 0·'공황장애가' 보호자 카드 오탐 0)",
- "sha256": "cfd73794029787a90fedf7ef123adbb8fe0dbf1934591c99a8b116b4b52f59cb",
- "sizeBytes": 1579473,
+ "versionCode": 19,
+ "versionName": "0.2.26-test",
+ "apkUrl": "https://bgl730910-dotcom.github.io/saju-updates/DoljikguSaju_v0.2.26-test.apk",
+ "notes": "돌직구 사주 v2d.26 — 내 사주 맨 위 연·월·일·시 4기둥 사주 간판 → 원 성격 · 달 단일 원천(종합↔영역 '때/조심할 달' 충돌 0) · 가드 카드 '기회 대기' 머리↔몸통 정합 · 2027년 화면 '올해' 연도 버그 수리 · 빈 배지 0(원 성격·5영역 결론 라벨) · 상위 애매 문장 리라이트 · 1.6× 큰 글씨 위계 정돈 · 교차 모순 전수 스캔 43,329→0건 · 괄호 뒤 조사 1건 수리(연·월·일·시)와",
+ "sha256": "dc8e04a79dff9c691ca4d035af82de24964d0d75b625a6617df9dbe9a267ce47",
+ "sizeBytes": 1591761,
  "mirrorUrl": "https://bgl730910-dotcom.github.io/saju-updates/version.json"
 }
