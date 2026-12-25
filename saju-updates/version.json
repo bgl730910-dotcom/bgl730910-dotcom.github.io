@@ -1,9 +1,9 @@
 {
- "versionCode": 15,
- "versionName": "0.2.19-test",
- "apkUrl": "https://bgl730910-dotcom.github.io/saju-updates/DoljikguSaju_v0.2.19-test.apk",
- "notes": "돌직구 사주 v2d.19 — v2d.18 극한 감사 전수 수리(CRITICAL 1 · HIGH 4 · MEDIUM 12 · 말투·기계 결합 20건): 위기 표현('사는 게 의미 없어요' 등) → 109·112·119 최우선 안전 안내, 조사 오류('이혼·별거·폭로'·'자식·아이'·'달력 흔들림이 겹쳐') 수리, 올해 운세 결론↔사주 인과·질문 답↔처방 방향 통일, 65세+ 커플 말년 동반자 안내, '사주 원국·오행·10년 흐름' 기본 접힘, 달력 1901~2050 확장, 불륜/우울증/궁합/사기 질문 분기, 형제·친척 3열 줄바꿈",
- "sha256": "d376f9207ebe9dc163f598938c0d7a7eb968257912bf806a24cd2f69965b31fc",
- "sizeBytes": 1501380,
+ "versionCode": 16,
+ "versionName": "0.2.20-test",
+ "apkUrl": "https://bgl730910-dotcom.github.io/saju-updates/DoljikguSaju_v0.2.20-test.apk",
+ "notes": "돌직구 사주 v2d.20 — 4기둥 한자 도표·오행 기본 펼침(10년 흐름·원국 작용만 접힘), 달력 목적 8칩(여행·결정 신설·목적별 안내문·실제 등급만 추천/피할·360 '2026년' 잘림 수리), 월 처방 주제별 분기, 선택·결정 답 신설, 여행 답 재작성, 직장 톤·시험 인과·2탭 이사·계약 결론↔인과 통일, 65세+ 라벨, 운세 2056년·세는나이 120세 상한, 데스크톱 사이드바 정리",
+ "sha256": "cd380451e1f18316b12827bc160513bb2d4f3248b7d968aca4082e8a54d22cb2",
+ "sizeBytes": 1513668,
  "mirrorUrl": "https://bgl730910-dotcom.github.io/saju-updates/version.json"
 }
