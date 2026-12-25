@@ -1,9 +1,9 @@
 {
- "versionCode": 16,
- "versionName": "0.2.20-test",
- "apkUrl": "https://bgl730910-dotcom.github.io/saju-updates/DoljikguSaju_v0.2.20-test.apk",
- "notes": "돌직구 사주 v2d.20 — 4기둥 한자 도표·오행 기본 펼침(10년 흐름·원국 작용만 접힘), 달력 목적 8칩(여행·결정 신설·목적별 안내문·실제 등급만 추천/피할·360 '2026년' 잘림 수리), 월 처방 주제별 분기, 선택·결정 답 신설, 여행 답 재작성, 직장 톤·시험 인과·2탭 이사·계약 결론↔인과 통일, 65세+ 라벨, 운세 2056년·세는나이 120세 상한, 데스크톱 사이드바 정리",
- "sha256": "cd380451e1f18316b12827bc160513bb2d4f3248b7d968aca4082e8a54d22cb2",
- "sizeBytes": 1513668,
+ "versionCode": 17,
+ "versionName": "0.2.21-test",
+ "apkUrl": "https://bgl730910-dotcom.github.io/saju-updates/DoljikguSaju_v0.2.21-test.apk",
+ "notes": "돌직구 사주 v2d.21 — v2d.20 전수 감사(479문 × 6명 = 2,874답) 일괄 수리: 자해·자살·폭력·성폭력·스토킹 안전 카드(109·112·1366·117·119), '차 팔까' 매도 전용 답(살까와 분리), 65세+ 이직 모순 제거, 미성년 결혼 차단, 성별 비교(same_love), 시기 파서·복합 3주제(① ② ③)·부정/역방향 질문 분기, 현대어 21문 사전, '반은입니다'→'반입니다', 달력 간지 미노출, 과거형 시제 정합",
+ "sha256": "5b7ad11b490406b94e4fbca323c2691776b214b8201fdafa2960d415b2ffb374",
+ "sizeBytes": 1525956,
  "mirrorUrl": "https://bgl730910-dotcom.github.io/saju-updates/version.json"
 }
