@@ -1,9 +1,9 @@
 {
- "versionCode": 19,
- "versionName": "0.2.26-test",
- "apkUrl": "https://bgl730910-dotcom.github.io/saju-updates/DoljikguSaju_v0.2.26-test.apk",
- "notes": "돌직구 사주 v2d.26 — 내 사주 맨 위 연·월·일·시 4기둥 사주 간판 → 원 성격 · 달 단일 원천(종합↔영역 '때/조심할 달' 충돌 0) · 가드 카드 '기회 대기' 머리↔몸통 정합 · 2027년 화면 '올해' 연도 버그 수리 · 빈 배지 0(원 성격·5영역 결론 라벨) · 상위 애매 문장 리라이트 · 1.6× 큰 글씨 위계 정돈 · 교차 모순 전수 스캔 43,329→0건 · 괄호 뒤 조사 1건 수리(연·월·일·시)와",
- "sha256": "dc8e04a79dff9c691ca4d035af82de24964d0d75b625a6617df9dbe9a267ce47",
- "sizeBytes": 1591761,
+ "versionCode": 20,
+ "versionName": "0.2.27-test",
+ "apkUrl": "https://bgl730910-dotcom.github.io/saju-updates/DoljikguSaju_v0.2.27-test.apk",
+ "notes": "돌직구 사주 v2d.27 — 달력 탭 [이사]·[여행] 8방위 길흉 카드(월반 + 그 해 대장군·삼살·상문·조객, 단일 함수 directions.js) · 질문 탭 방위·삼재 연동(이사 방위·동쪽으로 이사해도 돼·나 삼재야?) · 올해 운세 탭 삼재 카드(들·눌·날삼재, 12띠 표 그대로) · 불가피한 계약·입주 상황 양밥(우회 이사법) 안내 · 단호한 문구('이사하지 마십시오') · 몸진방은 다음 업데이트 안내",
+ "sha256": "fc700f0ffea66c4bff7557dde32f7e3fb39dc696cb2bd0bba6983572b2647add",
+ "sizeBytes": 1612480,
  "mirrorUrl": "https://bgl730910-dotcom.github.io/saju-updates/version.json"
 }
