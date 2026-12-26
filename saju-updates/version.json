@@ -1,9 +1,9 @@
 {
- "versionCode": 20,
- "versionName": "0.2.27-test",
- "apkUrl": "https://bgl730910-dotcom.github.io/saju-updates/DoljikguSaju_v0.2.27-test.apk",
- "notes": "돌직구 사주 v2d.27 — 달력 탭 [이사]·[여행] 8방위 길흉 카드(월반 + 그 해 대장군·삼살·상문·조객, 단일 함수 directions.js) · 질문 탭 방위·삼재 연동(이사 방위·동쪽으로 이사해도 돼·나 삼재야?) · 올해 운세 탭 삼재 카드(들·눌·날삼재, 12띠 표 그대로) · 불가피한 계약·입주 상황 양밥(우회 이사법) 안내 · 단호한 문구('이사하지 마십시오') · 몸진방은 다음 업데이트 안내",
- "sha256": "fc700f0ffea66c4bff7557dde32f7e3fb39dc696cb2bd0bba6983572b2647add",
- "sizeBytes": 1612480,
+ "versionCode": 21,
+ "versionName": "0.2.28-test",
+ "apkUrl": "https://bgl730910-dotcom.github.io/saju-updates/DoljikguSaju_v0.2.28-test.apk",
+ "notes": "돌직구 사주 v2d.28 — 칼라 책받침 기반: 달력 [이사]에 '이사 못 하는 해 — 3년 미리 보기'(이사 금지·조심·가능) · '몸진방 — 이사하면 안 되는 방향' · '생기복덕 — 내 나이로 보는 좋은 날·피할 날' 블록 · 질문 탭 연동(올해 이사해도 돼?·몸진방이 뭐야?·생기복덕이 뭐야?·이사 못 하는 해·계약했는데 몸진방이야 어떡해) · 3×3 방위판↔몸진방 충돌 수리(v2d.28a) · 질문 이사 방위↔몸진방 통일(v2d.28b) · 1.6× 큰 글씨 위계 수리 · 괄호 조사 수리",
+ "sha256": "21058a8d210ecb319d62cda4b732123fa17f0f37e7adabebc4b97c90494ec32b",
+ "sizeBytes": 1629024,
  "mirrorUrl": "https://bgl730910-dotcom.github.io/saju-updates/version.json"
 }
